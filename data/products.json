@@ -1,0 +1,1613 @@
+{
+  "source": "ISOVOLT- profile.pdf, pages 3 to 16",
+  "categories": [
+    {
+      "slug": "insulators",
+      "name": "Insulators",
+      "order": 10
+    },
+    {
+      "slug": "supports-and-clips",
+      "name": "Supports and clips",
+      "order": 20
+    },
+    {
+      "slug": "terminals-and-collectors",
+      "name": "Terminals and collectors",
+      "order": 30
+    }
+  ],
+  "products": [
+    {
+      "slug": "conical-insulators",
+      "name": "Conical insulators",
+      "category": "insulators",
+      "shortSpec": "11 sizes, 25 to 110 mm high",
+      "image": "design/assets/conical.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "Brass insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "topDiameter",
+          "label": "Top diameter (TD)",
+          "unit": "mm"
+        },
+        {
+          "key": "bottomDiameter",
+          "label": "Bottom diameter (BD)",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage (AC/DC)",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "CO-1011",
+          "values": {
+            "height": "25",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "21",
+            "bottomDiameter": "31",
+            "voltage": "400/500"
+          },
+          "search": {
+            "heightMm": 25,
+            "thread": "M6",
+            "voltageAc": 400
+          },
+          "key": "conical-insulators-co-1011"
+        },
+        {
+          "partNumber": "CO-1016",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "24",
+            "bottomDiameter": "30",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "conical-insulators-co-1016"
+        },
+        {
+          "partNumber": "CO-1017",
+          "values": {
+            "height": "30",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "24",
+            "bottomDiameter": "30",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M8",
+            "voltageAc": 600
+          },
+          "key": "conical-insulators-co-1017"
+        },
+        {
+          "partNumber": "CO-1023",
+          "values": {
+            "height": "40",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "32",
+            "bottomDiameter": "40",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "conical-insulators-co-1023"
+        },
+        {
+          "partNumber": "CO-1024",
+          "values": {
+            "height": "40",
+            "thread": "10",
+            "insertDepth": "15",
+            "topDiameter": "32",
+            "bottomDiameter": "40",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M10",
+            "voltageAc": 1000
+          },
+          "key": "conical-insulators-co-1024"
+        },
+        {
+          "partNumber": "CO-1028",
+          "values": {
+            "height": "50",
+            "thread": "10",
+            "insertDepth": "15",
+            "topDiameter": "41",
+            "bottomDiameter": "50",
+            "voltage": "1200/1500"
+          },
+          "search": {
+            "heightMm": 50,
+            "thread": "M10",
+            "voltageAc": 1200
+          },
+          "key": "conical-insulators-co-1028"
+        },
+        {
+          "partNumber": "CO-1029",
+          "values": {
+            "height": "50",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "40",
+            "bottomDiameter": "50",
+            "voltage": "1200/1500"
+          },
+          "search": {
+            "heightMm": 50,
+            "thread": "M12",
+            "voltageAc": 1200
+          },
+          "key": "conical-insulators-co-1029"
+        },
+        {
+          "partNumber": "CO-1032",
+          "values": {
+            "height": "60",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "40",
+            "bottomDiameter": "50",
+            "voltage": "1500/1800"
+          },
+          "search": {
+            "heightMm": 60,
+            "thread": "M12",
+            "voltageAc": 1500
+          },
+          "key": "conical-insulators-co-1032"
+        },
+        {
+          "partNumber": "CO-1037",
+          "values": {
+            "height": "70",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "40",
+            "bottomDiameter": "50",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 70,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "conical-insulators-co-1037"
+        },
+        {
+          "partNumber": "CO-1042",
+          "values": {
+            "height": "80",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "40",
+            "bottomDiameter": "50",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 80,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "conical-insulators-co-1042"
+        },
+        {
+          "partNumber": "CO-1051",
+          "values": {
+            "height": "110",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "40",
+            "bottomDiameter": "50",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 110,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "conical-insulators-co-1051"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [],
+      "order": 10
+    },
+    {
+      "slug": "cylindrical-step-insulators",
+      "name": "Cylindrical step insulators",
+      "category": "insulators",
+      "shortSpec": "5 sizes, 25 to 60 mm high",
+      "image": "design/assets/step.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "Brass insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "diameter",
+          "label": "Diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage (AC/DC)",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "CL-1111",
+          "values": {
+            "height": "25",
+            "thread": "6",
+            "insertDepth": "9",
+            "diameter": "30",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 25,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "cylindrical-step-insulators-cl-1111"
+        },
+        {
+          "partNumber": "CL-1116",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "diameter": "30",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "cylindrical-step-insulators-cl-1116"
+        },
+        {
+          "partNumber": "CL-1123",
+          "values": {
+            "height": "40",
+            "thread": "8",
+            "insertDepth": "10",
+            "diameter": "40",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "cylindrical-step-insulators-cl-1123"
+        },
+        {
+          "partNumber": "CL-1128",
+          "values": {
+            "height": "50",
+            "thread": "10",
+            "insertDepth": "15",
+            "diameter": "50",
+            "voltage": "1200/1500"
+          },
+          "search": {
+            "heightMm": 50,
+            "thread": "M10",
+            "voltageAc": 1200
+          },
+          "key": "cylindrical-step-insulators-cl-1128"
+        },
+        {
+          "partNumber": "CL-1130",
+          "values": {
+            "height": "60",
+            "thread": "10",
+            "insertDepth": "18",
+            "diameter": "50",
+            "voltage": "1500/1800"
+          },
+          "search": {
+            "heightMm": 60,
+            "thread": "M10",
+            "voltageAc": 1500
+          },
+          "key": "cylindrical-step-insulators-cl-1130"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [
+        "Part numbers CL-1116 and CL-1123 also appear in the other cylindrical table. CL-1123 has insert depth 10 in the step table and 12 in the straight table. Confirm the part numbers and depth."
+      ],
+      "order": 20
+    },
+    {
+      "slug": "cylindrical-straight-insulators",
+      "name": "Cylindrical straight insulators",
+      "category": "insulators",
+      "shortSpec": "6 sizes, 30 to 100 mm high",
+      "image": "design/assets/straight.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "Brass insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "diameter",
+          "label": "Diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage (AC/DC)",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "CL-1106",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "diameter": "20",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "cylindrical-straight-insulators-cl-1106"
+        },
+        {
+          "partNumber": "CL-1116",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "diameter": "30",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "cylindrical-straight-insulators-cl-1116"
+        },
+        {
+          "partNumber": "CL-1123",
+          "values": {
+            "height": "40",
+            "thread": "8",
+            "insertDepth": "12",
+            "diameter": "40",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "cylindrical-straight-insulators-cl-1123"
+        },
+        {
+          "partNumber": "CL-1141",
+          "values": {
+            "height": "60",
+            "thread": "12",
+            "insertDepth": "25",
+            "diameter": "60",
+            "voltage": "1500/1800"
+          },
+          "search": {
+            "heightMm": 60,
+            "thread": "M12",
+            "voltageAc": 1500
+          },
+          "key": "cylindrical-straight-insulators-cl-1141"
+        },
+        {
+          "partNumber": "CL-1145",
+          "values": {
+            "height": "80",
+            "thread": "12",
+            "insertDepth": "25",
+            "diameter": "60",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 80,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "cylindrical-straight-insulators-cl-1145"
+        },
+        {
+          "partNumber": "CL-1148",
+          "values": {
+            "height": "100",
+            "thread": "12",
+            "insertDepth": "35",
+            "diameter": "60",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 100,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "cylindrical-straight-insulators-cl-1148"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [
+        "Part numbers CL-1116 and CL-1123 also appear in the other cylindrical table. CL-1123 has insert depth 10 in the step table and 12 in the straight table. Confirm the part numbers and depth."
+      ],
+      "order": 30
+    },
+    {
+      "slug": "drum-insulators",
+      "name": "Drum insulators",
+      "category": "insulators",
+      "shortSpec": "8 sizes, 25 to 85 mm high",
+      "image": "design/assets/drum.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "MS insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "topDiameter",
+          "label": "Top diameter (TD)",
+          "unit": "mm"
+        },
+        {
+          "key": "bottomDiameter",
+          "label": "Bottom diameter",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "DM-1205",
+          "values": {
+            "height": "25",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "16",
+            "bottomDiameter": "16",
+            "voltage": "400/500"
+          },
+          "search": {
+            "heightMm": 25,
+            "thread": "M6",
+            "voltageAc": 400
+          },
+          "key": "drum-insulators-dm-1205"
+        },
+        {
+          "partNumber": "DM-1211",
+          "values": {
+            "height": "35",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 35,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "drum-insulators-dm-1211"
+        },
+        {
+          "partNumber": "DM-1212",
+          "values": {
+            "height": "35",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 35,
+            "thread": "M8",
+            "voltageAc": 600
+          },
+          "key": "drum-insulators-dm-1212"
+        },
+        {
+          "partNumber": "DM-1217",
+          "values": {
+            "height": "51",
+            "thread": "8",
+            "insertDepth": "15",
+            "topDiameter": "28",
+            "bottomDiameter": "28",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 51,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "drum-insulators-dm-1217"
+        },
+        {
+          "partNumber": "DM-1218",
+          "values": {
+            "height": "51",
+            "thread": "10",
+            "insertDepth": "15",
+            "topDiameter": "28",
+            "bottomDiameter": "28",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 51,
+            "thread": "M10",
+            "voltageAc": 1000
+          },
+          "key": "drum-insulators-dm-1218"
+        },
+        {
+          "partNumber": "DM-1226",
+          "values": {
+            "height": "76",
+            "thread": "10",
+            "insertDepth": "15",
+            "topDiameter": "36",
+            "bottomDiameter": "36",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 76,
+            "thread": "M10",
+            "voltageAc": 2000
+          },
+          "key": "drum-insulators-dm-1226"
+        },
+        {
+          "partNumber": "DM-1227",
+          "values": {
+            "height": "76",
+            "thread": "12",
+            "insertDepth": "18",
+            "topDiameter": "36",
+            "bottomDiameter": "36",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 76,
+            "thread": "M12",
+            "voltageAc": 2000
+          },
+          "key": "drum-insulators-dm-1227"
+        },
+        {
+          "partNumber": "DM-1235",
+          "values": {
+            "height": "85",
+            "thread": "16",
+            "insertDepth": "28",
+            "topDiameter": "54",
+            "bottomDiameter": "54",
+            "voltage": "2000/2400"
+          },
+          "search": {
+            "heightMm": 85,
+            "thread": "M16",
+            "voltageAc": 2000
+          },
+          "key": "drum-insulators-dm-1235"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [],
+      "order": 40
+    },
+    {
+      "slug": "hexagonal-insulators",
+      "name": "Hexagonal insulators",
+      "category": "insulators",
+      "shortSpec": "4 sizes, 30 to 40 mm high",
+      "image": "design/assets/hex.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "Brass insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "topDiameter",
+          "label": "Top diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "bottomDiameter",
+          "label": "Bottom diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage (AC/DC)",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "HX-1316",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "hexagonal-insulators-hx-1316"
+        },
+        {
+          "partNumber": "HX-1317",
+          "values": {
+            "height": "30",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M8",
+            "voltageAc": 600
+          },
+          "key": "hexagonal-insulators-hx-1317"
+        },
+        {
+          "partNumber": "HX-1323",
+          "values": {
+            "height": "40",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "30",
+            "bottomDiameter": "30",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "hexagonal-insulators-hx-1323"
+        },
+        {
+          "partNumber": "HX-1324",
+          "values": {
+            "height": "40",
+            "thread": "10",
+            "insertDepth": "14",
+            "topDiameter": "30",
+            "bottomDiameter": "30",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M10",
+            "voltageAc": 1000
+          },
+          "key": "hexagonal-insulators-hx-1324"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [],
+      "order": 50
+    },
+    {
+      "slug": "octagonal-insulators",
+      "name": "Octagonal insulators",
+      "category": "insulators",
+      "shortSpec": "8 sizes, 30 to 50 mm high",
+      "image": "design/assets/octagonal.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "thread",
+          "label": "Brass insert threading",
+          "unit": "M"
+        },
+        {
+          "key": "insertDepth",
+          "label": "Insert depth (ID)",
+          "unit": "mm"
+        },
+        {
+          "key": "topDiameter",
+          "label": "Top diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "bottomDiameter",
+          "label": "Bottom diameter (D)",
+          "unit": "mm"
+        },
+        {
+          "key": "voltage",
+          "label": "Nominal voltage (AC/DC)",
+          "unit": "V"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "OC-1416",
+          "values": {
+            "height": "30",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "octagonal-insulators-oc-1416"
+        },
+        {
+          "partNumber": "OC-1417",
+          "values": {
+            "height": "30",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 30,
+            "thread": "M8",
+            "voltageAc": 600
+          },
+          "key": "octagonal-insulators-oc-1417"
+        },
+        {
+          "partNumber": "OC-1419",
+          "values": {
+            "height": "35",
+            "thread": "6",
+            "insertDepth": "9",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 35,
+            "thread": "M6",
+            "voltageAc": 600
+          },
+          "key": "octagonal-insulators-oc-1419"
+        },
+        {
+          "partNumber": "OC-1420",
+          "values": {
+            "height": "35",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "27",
+            "bottomDiameter": "27",
+            "voltage": "600/750"
+          },
+          "search": {
+            "heightMm": 35,
+            "thread": "M8",
+            "voltageAc": 600
+          },
+          "key": "octagonal-insulators-oc-1420"
+        },
+        {
+          "partNumber": "OC-1423",
+          "values": {
+            "height": "40",
+            "thread": "8",
+            "insertDepth": "10",
+            "topDiameter": "30",
+            "bottomDiameter": "30",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M8",
+            "voltageAc": 1000
+          },
+          "key": "octagonal-insulators-oc-1423"
+        },
+        {
+          "partNumber": "OC-1424",
+          "values": {
+            "height": "40",
+            "thread": "10",
+            "insertDepth": "14",
+            "topDiameter": "30",
+            "bottomDiameter": "30",
+            "voltage": "1000/1200"
+          },
+          "search": {
+            "heightMm": 40,
+            "thread": "M10",
+            "voltageAc": 1000
+          },
+          "key": "octagonal-insulators-oc-1424"
+        },
+        {
+          "partNumber": "OC-1428",
+          "values": {
+            "height": "50",
+            "thread": "10",
+            "insertDepth": "14",
+            "topDiameter": "32",
+            "bottomDiameter": "32",
+            "voltage": "1200/1500"
+          },
+          "search": {
+            "heightMm": 50,
+            "thread": "M10",
+            "voltageAc": 1200
+          },
+          "key": "octagonal-insulators-oc-1428"
+        },
+        {
+          "partNumber": "OC-1429",
+          "values": {
+            "height": "50",
+            "thread": "12",
+            "insertDepth": "17",
+            "topDiameter": "32",
+            "bottomDiameter": "32",
+            "voltage": "1200/1500"
+          },
+          "search": {
+            "heightMm": 50,
+            "thread": "M12",
+            "voltageAc": 1200
+          },
+          "key": "octagonal-insulators-oc-1429"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [
+        "The profile titles this table \"Hexagonal\", but the OC codes and the drawing show an octagonal part. Confirm the name."
+      ],
+      "order": 60
+    },
+    {
+      "slug": "epoxy-insulators",
+      "name": "Epoxy insulators",
+      "category": "insulators",
+      "shortSpec": "3.3 kV to 33 kV",
+      "image": "design/assets/epoxy.png",
+      "columns": [
+        {
+          "key": "height",
+          "label": "Height (H)",
+          "unit": "mm"
+        },
+        {
+          "key": "diameter",
+          "label": "Diameter",
+          "unit": "mm"
+        },
+        {
+          "key": "topInsert",
+          "label": "Top brass insert",
+          "unit": "M"
+        },
+        {
+          "key": "bottomInsert",
+          "label": "Bottom brass insert",
+          "unit": "M"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "EI-3.3kV",
+          "values": {
+            "height": "75",
+            "diameter": "61",
+            "topInsert": "10",
+            "bottomInsert": "12"
+          },
+          "search": {
+            "heightMm": 75
+          },
+          "key": "epoxy-insulators-ei-3-3kv"
+        },
+        {
+          "partNumber": "EI-6.6kV",
+          "values": {
+            "height": "90",
+            "diameter": "61",
+            "topInsert": "10",
+            "bottomInsert": "12"
+          },
+          "search": {
+            "heightMm": 90
+          },
+          "key": "epoxy-insulators-ei-6-6kv"
+        },
+        {
+          "partNumber": "EI-11kV",
+          "values": {
+            "height": "130",
+            "diameter": "61",
+            "topInsert": "10",
+            "bottomInsert": "16"
+          },
+          "search": {
+            "heightMm": 130
+          },
+          "key": "epoxy-insulators-ei-11kv"
+        },
+        {
+          "partNumber": "EI-11kV",
+          "values": {
+            "height": "130",
+            "diameter": "77",
+            "topInsert": "16",
+            "bottomInsert": "20"
+          },
+          "search": {
+            "heightMm": 130
+          },
+          "key": "epoxy-insulators-ei-11kv-2"
+        },
+        {
+          "partNumber": "EI-22kV",
+          "values": {
+            "height": "210",
+            "diameter": "85",
+            "topInsert": "16",
+            "bottomInsert": "20"
+          },
+          "search": {
+            "heightMm": 210
+          },
+          "key": "epoxy-insulators-ei-22kv"
+        },
+        {
+          "partNumber": "EI-33kV",
+          "values": {
+            "height": "300",
+            "diameter": "100",
+            "topInsert": "16",
+            "bottomInsert": "20"
+          },
+          "search": {
+            "heightMm": 300
+          },
+          "key": "epoxy-insulators-ei-33kv"
+        },
+        {
+          "partNumber": "EI-33kV",
+          "values": {
+            "height": "330",
+            "diameter": "100",
+            "topInsert": "16",
+            "bottomInsert": "20"
+          },
+          "search": {
+            "heightMm": 330
+          },
+          "key": "epoxy-insulators-ei-33kv-2"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [
+        "EI-11kV and EI-33kV each name two different sizes. Ask for distinct part numbers."
+      ],
+      "order": 70
+    },
+    {
+      "slug": "finger-type-supports",
+      "name": "Finger type supports",
+      "category": "supports-and-clips",
+      "shortSpec": "1, 2, 3 and 4 way",
+      "image": "design/assets/finger4.png",
+      "columns": [
+        {
+          "key": "type",
+          "label": "Type"
+        },
+        {
+          "key": "holeDiameter",
+          "label": "Hole diameter",
+          "unit": "mm"
+        },
+        {
+          "key": "busbar",
+          "label": "Suitable busbar size"
+        },
+        {
+          "key": "A",
+          "label": "A",
+          "unit": "mm"
+        },
+        {
+          "key": "F",
+          "label": "F",
+          "unit": "mm"
+        },
+        {
+          "key": "C",
+          "label": "C",
+          "unit": "mm"
+        },
+        {
+          "key": "B",
+          "label": "B",
+          "unit": "mm"
+        },
+        {
+          "key": "E",
+          "label": "E",
+          "unit": "mm"
+        },
+        {
+          "key": "D",
+          "label": "D",
+          "unit": "mm"
+        },
+        {
+          "key": "G",
+          "label": "G",
+          "unit": "mm"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "S/1506",
+          "values": {
+            "type": "1 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "6 mm | 1/4\"",
+            "A": "7",
+            "C": "26",
+            "B": "52",
+            "E": "8",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1506"
+        },
+        {
+          "partNumber": "S/1507",
+          "values": {
+            "type": "1 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "10 mm | 3/8\"",
+            "A": "11",
+            "C": "26",
+            "B": "52",
+            "E": "8",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1507"
+        },
+        {
+          "partNumber": "S/1508",
+          "values": {
+            "type": "1 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "12 mm | 1/2\"",
+            "A": "13",
+            "C": "26",
+            "B": "52",
+            "E": "8",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1508"
+        },
+        {
+          "partNumber": "S/1516",
+          "values": {
+            "type": "2 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "6 mm | 1/4\"",
+            "A": "7",
+            "F": "6",
+            "C": "26",
+            "B": "52",
+            "E": "8",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1516"
+        },
+        {
+          "partNumber": "S/1517",
+          "values": {
+            "type": "2 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "10 mm | 3/8\"",
+            "A": "11",
+            "F": "9",
+            "C": "32",
+            "B": "70",
+            "E": "9",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1517"
+        },
+        {
+          "partNumber": "S/1518",
+          "values": {
+            "type": "2 way, S type",
+            "holeDiameter": "8.5",
+            "busbar": "12 mm | 1/2\"",
+            "A": "13",
+            "F": "13",
+            "C": "32",
+            "B": "70",
+            "E": "9",
+            "D": "13",
+            "G": "66"
+          },
+          "key": "finger-type-supports-s-1518"
+        },
+        {
+          "partNumber": "K/1527",
+          "values": {
+            "type": "3 way, K type",
+            "holeDiameter": "8.5",
+            "busbar": "10 mm | 3/8\"",
+            "A": "11",
+            "F": "10",
+            "C": "50",
+            "B": "82",
+            "E": "16",
+            "D": "20",
+            "G": "70"
+          },
+          "key": "finger-type-supports-k-1527"
+        },
+        {
+          "partNumber": "K/1537",
+          "values": {
+            "type": "4 way, K type",
+            "holeDiameter": "8.5",
+            "busbar": "10 mm | 3/8\"",
+            "A": "11",
+            "F": "10",
+            "C": "50",
+            "B": "100",
+            "E": "16",
+            "D": "20",
+            "G": "70"
+          },
+          "key": "finger-type-supports-k-1537"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [],
+      "order": 80
+    },
+    {
+      "slug": "l-shape-supports",
+      "name": "L shape supports",
+      "category": "supports-and-clips",
+      "shortSpec": "60, 85 and 125 mm high",
+      "image": "design/assets/lshape.png",
+      "columns": [
+        {
+          "key": "length",
+          "label": "Length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "unit": "mm"
+        },
+        {
+          "key": "thickness",
+          "label": "Thickness",
+          "unit": "mm"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "LP060",
+          "values": {
+            "length": "40",
+            "width": "50",
+            "height": "60",
+            "thickness": "10"
+          },
+          "search": {
+            "heightMm": 60
+          },
+          "key": "l-shape-supports-lp060"
+        },
+        {
+          "partNumber": "LP085",
+          "values": {
+            "length": "40",
+            "width": "50",
+            "height": "85",
+            "thickness": "10"
+          },
+          "search": {
+            "heightMm": 85
+          },
+          "key": "l-shape-supports-lp085"
+        },
+        {
+          "partNumber": "LP125",
+          "values": {
+            "length": "40",
+            "width": "50",
+            "height": "125",
+            "thickness": "10"
+          },
+          "search": {
+            "heightMm": 125
+          },
+          "key": "l-shape-supports-lp125"
+        }
+      ],
+      "notes": [
+        "Material: DMC"
+      ],
+      "needsClientReview": [],
+      "order": 90
+    },
+    {
+      "slug": "crane-insulators",
+      "name": "Crane insulators",
+      "category": "supports-and-clips",
+      "shortSpec": "SP 65, 85 mm pitch",
+      "image": "design/assets/crane.png",
+      "columns": [
+        {
+          "key": "length",
+          "label": "Length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "unit": "mm"
+        },
+        {
+          "key": "top",
+          "label": "Top",
+          "unit": "mm"
+        },
+        {
+          "key": "pitch",
+          "label": "Pitch",
+          "unit": "mm"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "SP 65",
+          "values": {
+            "length": "110",
+            "width": "50",
+            "height": "65",
+            "top": "35",
+            "pitch": "85"
+          },
+          "search": {
+            "heightMm": 65
+          },
+          "key": "crane-insulators-sp-65"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [],
+      "order": 100
+    },
+    {
+      "slug": "earthing-strip-and-dc-clips",
+      "name": "Earthing strip and DC clips",
+      "category": "supports-and-clips",
+      "shortSpec": "25x3, 25x6 and 50x6",
+      "image": "design/assets/dcclip.png",
+      "columns": [],
+      "sizes": [
+        {
+          "partNumber": "25X3",
+          "values": {},
+          "key": "earthing-strip-and-dc-clips-25x3"
+        },
+        {
+          "partNumber": "25X6",
+          "values": {},
+          "key": "earthing-strip-and-dc-clips-25x6"
+        },
+        {
+          "partNumber": "50X6",
+          "values": {},
+          "key": "earthing-strip-and-dc-clips-50x6"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [
+        "The profile lists part numbers only. Ask for dimensions."
+      ],
+      "order": 110
+    },
+    {
+      "slug": "transformer-terminal-caps",
+      "name": "Transformer terminal caps",
+      "category": "terminals-and-collectors",
+      "shortSpec": "M12 terminal, 67 mm hole centres",
+      "image": "design/assets/termcap.png",
+      "columns": [
+        {
+          "key": "length",
+          "label": "Length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "unit": "mm"
+        },
+        {
+          "key": "sideHole",
+          "label": "Side hole"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "Terminal Cap",
+          "values": {
+            "length": "87",
+            "width": "50",
+            "height": "67",
+            "sideHole": "M10"
+          },
+          "search": {
+            "heightMm": 67
+          },
+          "key": "transformer-terminal-caps-terminal-cap"
+        }
+      ],
+      "notes": [
+        "Hole centre to centre: 67 mm",
+        "M12 open terminal height: 25 mm",
+        "M12 inside hole"
+      ],
+      "needsClientReview": [],
+      "order": 120
+    },
+    {
+      "slug": "tpn-terminals",
+      "name": "TPN terminals",
+      "category": "terminals-and-collectors",
+      "shortSpec": "63 amps, M6 bolt",
+      "image": "design/assets/tpn.png",
+      "columns": [
+        {
+          "key": "capacity",
+          "label": "Capacity",
+          "unit": "A"
+        },
+        {
+          "key": "length",
+          "label": "Length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "unit": "mm"
+        },
+        {
+          "key": "boltSize",
+          "label": "Bolt size",
+          "unit": "M"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "TPN",
+          "values": {
+            "capacity": "63",
+            "length": "120",
+            "width": "25",
+            "height": "12",
+            "boltSize": "6"
+          },
+          "search": {
+            "heightMm": 12
+          },
+          "key": "tpn-terminals-tpn"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [
+        "The profile titles this page \"Transformer Terminal Cap\". Confirm the name."
+      ],
+      "order": 130
+    },
+    {
+      "slug": "current-collectors",
+      "name": "Current collectors",
+      "category": "terminals-and-collectors",
+      "shortSpec": "150 to 600 amps, 415 VAC",
+      "image": "design/assets/collector.png",
+      "columns": [
+        {
+          "key": "current",
+          "label": "Current capacity",
+          "unit": "A"
+        },
+        {
+          "key": "temperature",
+          "label": "Operating temperature"
+        },
+        {
+          "key": "voltage",
+          "label": "Rated voltage",
+          "unit": "V AC"
+        }
+      ],
+      "sizes": [
+        {
+          "partNumber": "CI",
+          "values": {
+            "current": "150 to 600",
+            "temperature": "-10C to +80C",
+            "voltage": "415"
+          },
+          "key": "current-collectors-ci"
+        }
+      ],
+      "notes": [],
+      "needsClientReview": [
+        "The profile gives no part number. \"CI\" comes from the page title."
+      ],
+      "order": 140
+    }
+  ]
+}
