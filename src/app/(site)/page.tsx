@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteImage } from "@/components/SiteImage";
 import { HomeCatalogue } from "@/features/catalogue/HomeCatalogue";
 import { SizeTable } from "@/features/catalogue/SizeTable";
+import { QuoteSection } from "@/features/quotes/QuoteSection";
 import { copy, quoteHref } from "@/lib/copy";
 import { getCatalogue, getHomeContent, getProduct } from "@/sanity/queries";
 
@@ -84,6 +85,8 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
+      <QuoteSection />
     </>
   );
 }

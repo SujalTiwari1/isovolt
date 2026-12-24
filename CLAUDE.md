@@ -28,11 +28,12 @@ Create these scripts in milestone 1 and keep this list correct.
 npm run dev            # site at :3000, Studio at :3000/studio
 npm run typecheck      # route types, then tsc --noEmit
 npm run lint           # eslint (Next.js 16 has no `next lint`)
+npm run db:test:up     # test database in Docker, needed by npm test and test:e2e
 npm test               # Vitest: unit and integration
 npm test -- <path>     # one test file
 npm run test:e2e       # Playwright, against the last build
 npm run build
-npm run db:indexes     # added in milestone 4
+npm run db:indexes     # create MongoDB indexes, safe to run again
 npm run seed           # load data/products.json into the development dataset
 npm run test:data      # compare the development dataset with data/products.json
 ```

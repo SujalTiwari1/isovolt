@@ -18,7 +18,7 @@ function toImage(raw: RawImage | undefined, width = 960): CatalogueImage | null 
 const toImages = (list: RawImage[] | null | undefined) =>
   (list ?? []).map((raw) => toImage(raw)).filter((item) => item !== null);
 
-function read<T>(query: string, tags: string[], params: Record<string, string> = {}) {
+function read<T>(query: string, tags: string[], params: Record<string, string | string[]> = {}) {
   // Without `force-cache`, Next.js 16 does not cache the request at all.
   return client.fetch<T>(query, params, { cache: "force-cache", next: { tags } });
 }
@@ -67,7 +67,7 @@ export async function getProduct(slug: string) {
       "slug": slug.current, name, shortSpec, description, notes, seo,
       "images": images[]${image}, "drawing": drawing${image},
       "columns": columns[]{ key, label, unit },
-      "sizes": sizes[]{ key, partNumber, values[]{ columnKey, value } }
+      "sizes": sizes[]{ key, partNumber, heightMm, values[]{ columnKey, value } }
     }`,
     ["product"],
     { slug },
@@ -108,4 +108,33 @@ export async function getHomeContent() {
   const home = settings?.home;
 
   return { ...home, heroImages: toImages(home?.heroImages), supportImage: toImage(home?.supportImage, 1400) };
+}
+
+/** Names for the parts in a quote request, in any order. Unknown keys are left out. */
+export async function getSizesByKeys(keys: string[]) {
+  const products = await read<{ name: string; sizes: { key: string; partNumber: string; heightMm: number | null }[] | null }[]>(
+    `*[_type == "product" && ${published} && count(sizes[key in $keys]) > 0] {
+      name, "sizes": sizes[key in $keys]{ key, partNumber, heightMm }
+    }`,
+    ["product"],
+    { keys },
+  );
+
+  return products.flatMap((product) =>
+    (product.sizes ?? []).map((size) => ({
+      sizeKey: size.key,
+      productName: product.name,
+      partNumber: size.partNumber,
+      ...(size.heightMm && { heightMm: size.heightMm }),
+    })),
+  );
+}
+
+export function getContactDetails() {
+  return read<{ companyName?: string; address?: string; phone?: string; whatsapp?: string; email?: string } | null>(
+    `*[_type == "siteSettings" && _id == "siteSettings" && language == "en"][0] {
+      companyName, address, phone, whatsapp, email
+    }`,
+    ["siteSettings"],
+  );
 }

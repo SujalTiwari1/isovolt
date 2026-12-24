@@ -1,5 +1,7 @@
 // Security headers (SEC-5), used by next.config.ts.
 
+const TURNSTILE = "https://challenges.cloudflare.com";
+
 type Directives = Record<string, string[]>;
 
 const base: Directives = {
@@ -42,7 +44,14 @@ export function securityHeaderRules(isDev: boolean) {
     {
       // Public pages. Inline scripts are allowed so that pages can stay static.
       source: "/((?!(?:studio|admin)(?:/|$)).*)",
-      headers: headers({ ...base, "script-src": ["'self'", "'unsafe-inline'"] }, isDev),
+      headers: headers(
+        {
+          ...base,
+          "script-src": ["'self'", "'unsafe-inline'", TURNSTILE],
+          "frame-src": [TURNSTILE],
+        },
+        isDev,
+      ),
     },
     {
       // No inline scripts. Milestone 5 will need a per-request nonce from proxy.ts.

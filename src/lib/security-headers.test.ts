@@ -16,8 +16,11 @@ function directive(rule: typeof publicRule, name: string) {
 }
 
 describe("securityHeaderRules", () => {
-  it("allows inline scripts on public pages, without eval", () => {
-    expect(directive(publicRule, "script-src")).toBe("script-src 'self' 'unsafe-inline'");
+  it("allows inline scripts and the spam check on public pages, without eval", () => {
+    expect(directive(publicRule, "script-src")).toBe(
+      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+    );
+    expect(directive(publicRule, "frame-src")).toBe("frame-src https://challenges.cloudflare.com");
   });
 
   it("does not allow inline scripts under /admin", () => {

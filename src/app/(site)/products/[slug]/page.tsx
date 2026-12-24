@@ -3,6 +3,7 @@ import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/SiteImage";
 import { SizeTable } from "@/features/catalogue/SizeTable";
+import { QuoteSection } from "@/features/quotes/QuoteSection";
 import { copy } from "@/lib/copy";
 import { getProduct, getProductSlugs } from "@/sanity/queries";
 
@@ -25,7 +26,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const product = await getProduct((await params).slug);
   if (!product) notFound();
 
+  const choices = product.sizes.map((size) => ({
+    sizeKey: size.key,
+    label: `${product.name}, ${size.partNumber}${size.heightMm ? `, ${size.heightMm} mm` : ""}`,
+  }));
+
   return (
+    <>
     <div className="mx-auto max-w-[1240px] px-6 pt-12 pb-20">
       <div className="flex flex-wrap gap-10">
         {/* Photos are small, so they are never shown wider than 480 px. */}
@@ -81,5 +88,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </section>
       )}
     </div>
+    <QuoteSection choices={choices} />
+    </>
   );
 }

@@ -17,5 +17,6 @@ export type Column = { key: string; label: string; unit?: string | null };
 export type Size = {
   key: string;
   partNumber: string;
+  heightMm?: number | null;
   values: { columnKey: string; value: string }[] | null;
 };
