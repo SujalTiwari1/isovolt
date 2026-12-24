@@ -9,6 +9,9 @@ serverEnv();
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers: async () => securityHeaderRules(isDevelopment()),
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
+  },
   turbopack: {
     rules: {
       "*.css": {

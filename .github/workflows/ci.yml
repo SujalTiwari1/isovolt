@@ -11,9 +11,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # Public placeholders. CI needs no secrets and never touches production.
+    # No secrets. The build reads the public development dataset, never production.
     env:
-      NEXT_PUBLIC_SANITY_PROJECT_ID: ci-placeholder
+      NEXT_PUBLIC_SANITY_PROJECT_ID: a3fk3rtd
       NEXT_PUBLIC_SANITY_DATASET: development
       NEXT_PUBLIC_SANITY_API_VERSION: "2026-12-24"
       SANITY_WEBHOOK_SECRET: ci-placeholder
