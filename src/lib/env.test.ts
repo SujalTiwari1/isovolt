@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePublicEnv, parseSeedEnv } from "./env";
+import { parsePublicEnv, parseSeedEnv, parseServerEnv } from "./env";
 
 const valid = {
   NEXT_PUBLIC_SANITY_PROJECT_ID: "abc123",
@@ -22,6 +22,12 @@ describe("parsePublicEnv", () => {
     expect(() => parsePublicEnv({ ...valid, NEXT_PUBLIC_SANITY_API_VERSION: "v1" })).toThrow(
       /NEXT_PUBLIC_SANITY_API_VERSION/,
     );
+  });
+});
+
+describe("parseServerEnv", () => {
+  it("requires the webhook secret", () => {
+    expect(() => parseServerEnv({})).toThrow(/SANITY_WEBHOOK_SECRET/);
   });
 });
 

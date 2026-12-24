@@ -16,6 +16,7 @@ jobs:
       NEXT_PUBLIC_SANITY_PROJECT_ID: ci-placeholder
       NEXT_PUBLIC_SANITY_DATASET: development
       NEXT_PUBLIC_SANITY_API_VERSION: "2026-12-24"
+      SANITY_WEBHOOK_SECRET: ci-placeholder
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

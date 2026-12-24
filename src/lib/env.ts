@@ -12,6 +12,10 @@ const seedSchema = publicSchema.extend({
   SANITY_WRITE_TOKEN: z.string().min(1),
 });
 
+const serverSchema = z.object({
+  SANITY_WEBHOOK_SECRET: z.string().min(1),
+});
+
 type Source = Record<string, string | undefined>;
 
 function parse<T extends z.ZodType>(schema: T, source: Source): z.output<T> {
@@ -24,6 +28,7 @@ function parse<T extends z.ZodType>(schema: T, source: Source): z.output<T> {
 }
 
 export const parsePublicEnv = (source: Source) => parse(publicSchema, source);
+export const parseServerEnv = (source: Source) => parse(serverSchema, source);
 export const parseSeedEnv = (source: Source) => parse(seedSchema, source);
 
 /** Safe in the browser. Each name is written out so that Next.js can inline it. */
@@ -34,6 +39,9 @@ export function publicEnv() {
     NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
   });
 }
+
+/** Server secrets. Never call this from browser code. */
+export const serverEnv = () => parseServerEnv(process.env);
 
 /** For scripts/seed-sanity.ts only. */
 export const seedEnv = () => parseSeedEnv(process.env);
