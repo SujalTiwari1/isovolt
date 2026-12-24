@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "seed": "node --env-file=.env.local scripts/seed-sanity.ts",
+    "test:data": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/integration/seed-data"
   },
   "dependencies": {
     "@sanity/image-url": "^2.2.0",

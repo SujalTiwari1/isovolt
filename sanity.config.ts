@@ -15,7 +15,17 @@ export default defineConfig({
   basePath: "/studio",
   projectId: env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: env.NEXT_PUBLIC_SANITY_DATASET,
-  schema,
+  schema: {
+    ...schema,
+    // Site settings is a single document: no "create another".
+    templates: (templates) => templates.filter((template) => template.schemaType !== "siteSettings"),
+  },
+  document: {
+    actions: (actions, { schemaType }) =>
+      schemaType === "siteSettings"
+        ? actions.filter((action) => !["duplicate", "delete", "unpublish"].includes(action.action ?? ""))
+        : actions,
+  },
   plugins: [
     structureTool({ structure }),
     // Vision is for querying with GROQ from inside the Studio.

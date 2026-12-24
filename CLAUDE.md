@@ -34,6 +34,7 @@ npm run test:e2e       # Playwright, against the last build
 npm run build
 npm run db:indexes     # added in milestone 4
 npm run seed           # load data/products.json into the development dataset
+npm run test:data      # compare the development dataset with data/products.json
 ```
 
 ## Structure
