@@ -1,0 +1,43 @@
+// The only place that reads environment variables. next.config.ts and scripts
+// import this file, so it uses no path aliases and no `server-only`.
+import { z } from "zod";
+
+const publicSchema = z.object({
+  NEXT_PUBLIC_SANITY_PROJECT_ID: z.string().regex(/^[a-z0-9-]+$/),
+  NEXT_PUBLIC_SANITY_DATASET: z.string().regex(/^[a-z0-9_-]+$/),
+  NEXT_PUBLIC_SANITY_API_VERSION: z.iso.date(),
+});
+
+const seedSchema = publicSchema.extend({
+  SANITY_WRITE_TOKEN: z.string().min(1),
+});
+
+type Source = Record<string, string | undefined>;
+
+function parse<T extends z.ZodType>(schema: T, source: Source): z.output<T> {
+  const result = schema.safeParse(source);
+  if (result.success) return result.data;
+
+  // Names only: a value could be a secret.
+  const names = [...new Set(result.error.issues.map((issue) => issue.path.join(".")))];
+  throw new Error(`Missing or invalid environment variables: ${names.join(", ")}. See .env.example.`);
+}
+
+export const parsePublicEnv = (source: Source) => parse(publicSchema, source);
+export const parseSeedEnv = (source: Source) => parse(seedSchema, source);
+
+/** Safe in the browser. Each name is written out so that Next.js can inline it. */
+export function publicEnv() {
+  return parsePublicEnv({
+    NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+    NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
+    NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+  });
+}
+
+/** For scripts/seed-sanity.ts only. */
+export const seedEnv = () => parseSeedEnv(process.env);
+
+export const isDevelopment = () => process.env.NODE_ENV === "development";
+export const isNodeRuntime = () => process.env.NEXT_RUNTIME === "nodejs";
+export const logLevel = () => process.env.LOG_LEVEL || (isDevelopment() ? "debug" : "info");

@@ -26,13 +26,13 @@ Create these scripts in milestone 1 and keep this list correct.
 
 ```bash
 npm run dev            # site at :3000, Studio at :3000/studio
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # route types, then tsc --noEmit
 npm run lint           # eslint (Next.js 16 has no `next lint`)
 npm test               # Vitest: unit and integration
 npm test -- <path>     # one test file
-npm run test:e2e       # Playwright
+npm run test:e2e       # Playwright, against the last build
 npm run build
-npm run db:indexes     # create MongoDB indexes, safe to run again
+npm run db:indexes     # added in milestone 4
 npm run seed           # load data/products.json into the development dataset
 ```
 
@@ -70,6 +70,7 @@ tests/                 integration/ and e2e/; unit tests sit beside the code
 ## Conventions
 
 - Use server components by default. Add `"use client"` only to the smallest part that needs it.
+- Log with `logger` from `src/lib/logger.ts` (Pino), never `console`, in application code. Scripts may print.
 - Import `server-only` in every module that touches MongoDB, email, secrets or auth.
 - Read environment variables only through `src/lib/env.ts`, and add new ones to `.env.example`.
 - Identify a size by `key`, never by part number. Four part numbers are used twice.
