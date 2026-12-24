@@ -35,7 +35,7 @@ test("security headers differ for public pages, admin and Studio", async ({ requ
   const policy = async (path: string) => (await request.get(path)).headers()["content-security-policy"];
 
   expect(await policy("/")).toContain("script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com;");
-  expect(await policy("/admin")).toContain("script-src 'self';");
+  expect(await policy("/admin")).toMatch(/script-src 'self' 'nonce-[^']+';/);
   expect(await policy("/studio")).toContain("https://core.sanity-cdn.com");
 });
 

@@ -13,5 +13,9 @@ export async function createIndexes(db: Db) {
   await db.collection("quoteRequests").createIndexes(submissions);
   await db.collection("applications").createIndexes(submissions);
   await db.collection("files").createIndexes([{ key: { ownerId: 1 } }, expiry]);
+  await db.collection("adminUsers").createIndexes([{ key: { email: 1 }, unique: true }]);
+  for (const name of ["adminSessions", "passwordLinks"]) {
+    await db.collection(name).createIndexes([{ key: { tokenHash: 1 }, unique: true }, { key: { userId: 1 } }, expiry]);
+  }
   await db.collection("rateLimits").createIndexes([{ key: { key: 1 }, unique: true }, expiry]);
 }

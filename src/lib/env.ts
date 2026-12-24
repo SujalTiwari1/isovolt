@@ -30,6 +30,12 @@ const quoteSchema = z.object({
   RATE_LIMIT_SECRET: z.string().min(1),
   RETENTION_QUOTE_DAYS: retention(365),
   RETENTION_DRAWING_DAYS: retention(90),
+  RETENTION_APPLICATION_DAYS: retention(180),
+});
+
+const adminSchema = z.object({
+  ADMIN_EMAIL: z.email(),
+  ADMIN_PASSWORD: z.string().min(12).max(200),
 });
 
 type Source = Record<string, string | undefined>;
@@ -46,6 +52,7 @@ function parse<T extends z.ZodType>(schema: T, source: Source): z.output<T> {
 export const parsePublicEnv = (source: Source) => parse(publicSchema, source);
 export const parseServerEnv = (source: Source) => parse(serverSchema, source);
 export const parseQuoteEnv = (source: Source) => parse(quoteSchema, source);
+export const parseAdminEnv = (source: Source) => parse(adminSchema, source);
 export const parseSeedEnv = (source: Source) => parse(seedSchema, source);
 
 /** Safe in the browser. Each name is written out so that Next.js can inline it. */
@@ -62,6 +69,9 @@ export const serverEnv = () => parseServerEnv(process.env);
 
 /** Database, email and spam check. Server only. */
 export const quoteEnv = () => parseQuoteEnv(process.env);
+
+/** The main admin's sign-in. Server only. */
+export const adminEnv = () => parseAdminEnv(process.env);
 
 /** For scripts/seed-sanity.ts only. */
 export const seedEnv = () => parseSeedEnv(process.env);

@@ -16,3 +16,10 @@ export async function allowRequest(db: Db, form: string, ip: string, secret: str
   );
   return (entry?.count ?? 1) <= limit;
 }
+
+/** Forgets the current window, for example after a successful sign-in. */
+export async function clearLimit(db: Db, form: string, ip: string, secret: string) {
+  const window = Math.floor(Date.now() / HOUR);
+  const hash = createHmac("sha256", secret).update(ip).digest("hex");
+  await db.collection("rateLimits").deleteOne({ key: `${form}:${window}:${hash}` });
+}

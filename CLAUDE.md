@@ -12,9 +12,9 @@ If the PRD and this file disagree, stop and ask.
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS 4, Sanity 7 with `next-sanity` 13, MongoDB driver 7, Better Auth 1, Zod 4, Resend, Cloudflare Turnstile, Vitest, Playwright. Node.js 24, npm, Vercel.
+Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS 4, Sanity 7 with `next-sanity` 13, MongoDB driver 7, Zod 4, Resend, Cloudflare Turnstile, Vitest, Playwright. Node.js 24, npm, Vercel.
 
-- Keep `mongodb` on version 7. Better Auth 1.7 does not support version 8.
+- Keep `mongodb` on version 7. Admin sign-in is our own module in `src/lib/auth/`; do not add an auth library.
 - Use the TypeScript and ESLint versions that `create-next-app` installs.
 - Ask before adding a dependency that the PRD does not name.
 
@@ -50,7 +50,7 @@ src/features/          catalogue, quotes, careers, admin
 src/lib/env.ts         reads and checks all environment variables
 src/lib/copy.ts        all fixed interface text
 src/lib/files/         the only code that stores or reads private files
-src/lib/auth/          Better Auth setup and requireAdmin()
+src/lib/auth/          accounts, sessions, password links and requireAdmin()
 src/sanity/            schema types, client, queries
 src/server/db/         MongoDB client and collections
 scripts/               seed-sanity.ts, create-indexes.ts
@@ -90,7 +90,7 @@ tests/                 integration/ and e2e/; unit tests sit beside the code
 - Reuse one MongoDB client across hot reloads and requests. Never connect inside a handler.
 - A TTL index works only on a real date. A string never expires.
 - MongoDB transactions need a replica set, so the local test database must run as one.
-- Better Auth's magic link creates accounts by default. Check `ADMIN_EMAILS` before sending a link and again in `requireAdmin()`. Set `storeToken: "hashed"`.
+- The main admin is `ADMIN_EMAIL` with `ADMIN_PASSWORD`. Store passwords only with `hashPassword` and tokens only as hashes. Every export of a `"use server"` file is public, so it checks access itself.
 - Vercel rejects requests over 4.5 MB before our code runs, so check file size in the browser too.
 
 ## How to work

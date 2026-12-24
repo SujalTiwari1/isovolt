@@ -34,3 +34,12 @@ export async function storeFile(db: Db, session: ClientSession, { name, bytes, .
     { session },
   );
 }
+
+export const findFile = (db: Db, id: ObjectId) => db.collection<StoredFile>("files").findOne({ _id: id });
+
+/** Everything except the content. */
+export const findFileDetails = (db: Db, id: ObjectId) =>
+  db.collection<StoredFile>("files").findOne({ _id: id }, { projection: { data: 0 } });
+
+export const deleteFile = (db: Db, session: ClientSession, id: ObjectId) =>
+  db.collection<StoredFile>("files").deleteOne({ _id: id }, { session });

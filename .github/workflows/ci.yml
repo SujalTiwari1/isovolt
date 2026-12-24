@@ -26,6 +26,8 @@ jobs:
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA"
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA"
       RATE_LIMIT_SECRET: ci-placeholder
+      ADMIN_EMAIL: owner@example.com
+      ADMIN_PASSWORD: ci-placeholder-password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
