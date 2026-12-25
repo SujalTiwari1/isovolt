@@ -17,3 +17,27 @@ export function cleanFileName(name: string) {
   const safe = base.replace(/[\p{Cc}"';<>]/gu, "").trim();
   return safe.slice(-100) || "file";
 }
+
+const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+const starts = (data: Uint8Array, magic: number[]) => magic.every((byte, i) => data[i] === byte);
+
+/** Whether the bytes of `text` appear anywhere in the file. */
+function contains(data: Uint8Array, text: string, wide = false) {
+  const needle = [...text].flatMap((c) => (wide ? [c.charCodeAt(0), 0] : [c.charCodeAt(0)]));
+  for (let at = data.indexOf(needle[0]); at >= 0; at = data.indexOf(needle[0], at + 1)) {
+    if (needle.every((byte, i) => data[at + i] === byte)) return true;
+  }
+  return false;
+}
+
+/** PDF, DOC or DOCX (JOB-4). Word files share their first bytes with other formats. */
+export function detectCvType(data: Uint8Array) {
+  if (detectDrawingType(data) === "application/pdf") return "application/pdf";
+  // DOCX is a zip that lists this entry. DOC is a compound file with this stream.
+  if (starts(data, [0x50, 0x4b, 0x03, 0x04]) && contains(data, "word/document.xml")) return DOCX;
+  if (starts(data, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]) && contains(data, "WordDocument", true)) {
+    return "application/msword";
+  }
+  return null;
+}

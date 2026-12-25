@@ -24,6 +24,8 @@ const quoteSchema = z.object({
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
   QUOTE_ALERT_TO: z.string().min(1),
+  // Job applications go to the quote address when this is empty.
+  CAREERS_ALERT_TO: z.string().optional(),
   NEXT_PUBLIC_SITE_URL: z.url(),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1),
   TURNSTILE_SECRET_KEY: z.string().min(1),

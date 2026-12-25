@@ -3,6 +3,7 @@
 import "server-only";
 import type { PortableTextBlock } from "next-sanity";
 import type { CatalogueImage, CatalogueProduct, CategoryRef, Column, Size } from "@/features/catalogue/types";
+import { copy } from "@/lib/copy";
 import { isDevelopment } from "@/lib/env";
 import { client } from "./lib/client";
 import { urlFor } from "./lib/image";
@@ -19,12 +20,12 @@ function toImage(raw: RawImage | undefined, width = 960): CatalogueImage | null 
 const toImages = (list: RawImage[] | null | undefined) =>
   (list ?? []).map((raw) => toImage(raw)).filter((item) => item !== null);
 
-function read<T>(query: string, tags: string[], params: Record<string, string | string[]> = {}) {
+function read<T>(query: string, tags: string[], params: Record<string, string | string[]> = {}, revalidate?: number) {
   // Sanity's webhook cannot reach a local machine, so a saved reply would stay
   // stale for ever. Development always reads fresh content.
   if (isDevelopment()) return client.fetch<T>(query, params, { cache: "no-store" });
   // Without `force-cache`, Next.js 16 does not cache the request at all.
-  return client.fetch<T>(query, params, { cache: "force-cache", next: { tags } });
+  return client.fetch<T>(query, params, { cache: "force-cache", next: { tags, revalidate } });
 }
 
 const published = `language == "en" && defined(slug.current)`;
@@ -141,4 +142,54 @@ export function getContactDetails() {
     }`,
     ["siteSettings"],
   );
+}
+
+export type Job = {
+  id: string;
+  slug: string;
+  title: string;
+  location: string;
+  employmentType: string;
+  postedAt: string | null;
+  closingDate: string | null;
+  isOpen: boolean | null;
+  description: PortableTextBlock[] | null;
+  requirements: PortableTextBlock[] | null;
+  seo: { title?: string; description?: string } | null;
+};
+
+const jobFields = `"id": _id, "slug": slug.current, title, location, employmentType, postedAt, closingDate, isOpen`;
+
+// Jobs refresh every hour, so that closing dates take effect (PRD 4.1).
+const HOUR = 3600;
+
+export function getJobs() {
+  return read<Job[]>(`*[_type == "job" && ${published}] | order(postedAt desc) { ${jobFields} }`, ["job"], {}, HOUR);
+}
+
+export function getJob(slug: string) {
+  return read<Job | null>(
+    `*[_type == "job" && language == "en" && slug.current == $slug][0] { ${jobFields}, description, requirements, seo }`,
+    ["job"],
+    { slug },
+    HOUR,
+  );
+}
+
+/** Never cached: a job closed a moment ago must already be refused (JOB-6). */
+export function getJobForApplication(slug: string) {
+  return client.fetch<Pick<Job, "id" | "title" | "isOpen" | "closingDate"> | null>(
+    `*[_type == "job" && language == "en" && slug.current == $slug][0] { "id": _id, title, isOpen, closingDate }`,
+    { slug },
+    { cache: "no-store" },
+  );
+}
+
+export async function getPrivacyVersion() {
+  const version = await client.fetch<string | null>(
+    `*[_type == "siteSettings" && _id == "siteSettings" && language == "en"][0].privacyVersion`,
+    {},
+    { cache: "no-store" },
+  );
+  return version || copy.privacy.version;
 }

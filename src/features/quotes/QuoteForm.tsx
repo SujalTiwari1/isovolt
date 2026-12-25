@@ -1,22 +1,11 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Field, FileField, input, SendButton } from "@/features/forms/fields";
+import { useSubmission } from "@/features/forms/useSubmission";
 import { copy } from "@/lib/copy";
-import { MAX_FILE_BYTES } from "@/lib/files/type";
 
 export type QuoteChoice = { sizeKey: string; label: string };
-
-type Turnstile = {
-  render: (element: HTMLElement, options: { sitekey: string }) => string;
-  reset: (id: string) => void;
-  remove: (id: string) => void;
-};
-declare global {
-  interface Window {
-    turnstile?: Turnstile;
-  }
-}
 
 type Props = {
   siteKey: string;
@@ -27,107 +16,20 @@ type Props = {
 };
 
 const text = copy.quote;
-/** The spam check needs a few seconds. Sending without its token would fail. */
-async function spamToken(form: HTMLFormElement, timeout = 10_000) {
-  const read = () => form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? "";
-  const end = Date.now() + timeout;
-  while (!read() && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 200));
-  return read();
-}
-
-const input =
-  "mt-1.5 block w-full rounded border border-[#8a8ca8] bg-white px-3.5 py-3 text-base aria-invalid:border-alert aria-invalid:border-2";
-
-function Field(props: {
-  name: string;
-  label: string;
-  error?: string;
-  type?: string;
-  autoComplete?: string;
-  required?: boolean;
-  rows?: number;
-}) {
-  const { name, label, error, rows, ...rest } = props;
-  const id = `quote-${name}`;
-  const shared = {
-    id,
-    name,
-    className: input,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": error ? `${id}-error` : undefined,
-  };
-  return (
-    <div>
-      <label htmlFor={id} className="block text-[15px] font-semibold">{label}</label>
-      {rows ? <textarea {...shared} rows={rows} required={rest.required} /> : <input {...shared} {...rest} />}
-      {error && <p id={`${id}-error`} className="mt-1 text-[15px] font-semibold text-alert">{error}</p>}
-    </div>
-  );
-}
 
 export function QuoteForm({ siteKey, choices = [], selected = [] }: Props) {
   const [items, setItems] = useState<(QuoteChoice & { quantity: string })[]>(
     selected.map((choice) => ({ ...choice, quantity: "" })),
   );
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [problem, setProblem] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
-  const [scriptReady, setScriptReady] = useState(false);
-  const [submissionId, setSubmissionId] = useState("");
-  const widgetBox = useRef<HTMLDivElement>(null);
-  const widget = useRef<string | undefined>(undefined);
-  const form = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (!scriptReady || !widgetBox.current || !window.turnstile) return;
-    const id = window.turnstile.render(widgetBox.current, { sitekey: siteKey });
-    widget.current = id;
-    return () => window.turnstile?.remove(id);
-  }, [scriptReady, siteKey]);
-
-  // Move to the first wrong field, which also announces its message.
-  useEffect(() => {
-    form.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus();
-  }, [errors]);
-
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (state === "sending") return;
-    setProblem("");
-
-    const element = event.currentTarget;
-    const data = new FormData(element);
-    const file = data.get("file");
-    if (file instanceof File && file.size > MAX_FILE_BYTES) {
-      setErrors({ file: text.errors.fileSize });
-      return;
-    }
-    // The same ID is kept for retries, so one form makes one record.
-    const id = submissionId || crypto.randomUUID();
-    setSubmissionId(id);
-    data.set("submissionId", id);
-    data.set(
-      "items",
-      JSON.stringify(items.map((item) => ({ sizeKey: item.sizeKey, quantity: Number(item.quantity) || undefined }))),
-    );
-
-    setState("sending");
-    data.set("cf-turnstile-response", await spamToken(element));
-    try {
-      const response = await fetch("/api/quote-requests", { method: "POST", body: data });
-      const result = await response.json();
-      if (response.status === 201 && result.ok) {
-        setState("sent");
-        return;
-      }
-      setErrors(result.fieldErrors ?? {});
-      if (!result.fieldErrors) setProblem(text.problems[result.code as keyof typeof text.problems] ?? text.problems.server);
-    } catch {
-      setProblem(text.problems.server);
-    }
-    setState("idle");
-    if (widget.current) window.turnstile?.reset(widget.current);
-  }
+  const { form, errors, setErrors, problem, state, submit, widget } = useSubmission({
+    endpoint: "/api/quote-requests",
+    problems: text.problems,
+    prepare: (data) =>
+      data.set(
+        "items",
+        JSON.stringify(items.map((item) => ({ sizeKey: item.sizeKey, quantity: Number(item.quantity) || undefined }))),
+      ),
+  });
 
   if (state === "sent") {
     return (
@@ -142,18 +44,14 @@ export function QuoteForm({ siteKey, choices = [], selected = [] }: Props) {
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-4">
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onReady={() => setScriptReady(true)}
-      />
       <noscript>
         <p className="font-semibold">{text.noScript}</p>
       </noscript>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field name="name" label={text.name} autoComplete="name" required error={errors.name} />
-        <Field name="company" label={text.company} autoComplete="organization" error={errors.company} />
-        <Field name="email" label={text.email} type="email" autoComplete="email" required error={errors.email} />
-        <Field name="mobile" label={text.mobile} type="tel" autoComplete="tel" error={errors.mobile} />
+        <Field form="quote" name="name" label={text.name} autoComplete="name" required error={errors.name} />
+        <Field form="quote" name="company" label={text.company} autoComplete="organization" error={errors.company} />
+        <Field form="quote" name="email" label={text.email} type="email" autoComplete="email" required error={errors.email} />
+        <Field form="quote" name="mobile" label={text.mobile} type="tel" autoComplete="tel" error={errors.mobile} />
       </div>
 
       {(items.length > 0 || choices.length > 0) && (
@@ -209,38 +107,13 @@ export function QuoteForm({ siteKey, choices = [], selected = [] }: Props) {
         </fieldset>
       )}
 
-      <Field name="message" label={text.message} rows={4} required error={errors.message} />
+      <Field form="quote" name="message" label={text.message} rows={4} required error={errors.message} />
 
-      <div>
-        <label htmlFor="quote-file" className="block text-[15px] font-semibold">{text.file}</label>
-        <input
-          id="quote-file"
-          name="file"
-          type="file"
-          accept=".pdf,.jpg,.jpeg,.png"
-          aria-invalid={errors.file ? true : undefined}
-          aria-describedby={errors.file ? "quote-file-hint quote-file-error" : "quote-file-hint"}
-          onChange={(event) => {
-            const size = event.target.files?.[0]?.size ?? 0;
-            // An empty message clears the error.
-            setErrors((current) => ({ ...current, file: size > MAX_FILE_BYTES ? text.errors.fileSize : "" }));
-          }}
-          className="mt-1.5 block w-full text-base file:me-3 file:min-h-11 file:cursor-pointer file:rounded file:border-[1.5px] file:border-solid file:border-navy file:px-4 file:font-semibold"
-        />
-        <p id="quote-file-hint" className="mt-1 text-[15px] text-muted">{text.fileHint}</p>
-        {errors.file && <p id="quote-file-error" className="mt-1 text-[15px] font-semibold text-alert">{errors.file}</p>}
-      </div>
+      <FileField id="quote-file" label={text.file} hint={text.fileHint} accept=".pdf,.jpg,.jpeg,.png" error={errors.file} setErrors={setErrors} />
 
-      {/* The height of the spam check, so that the button does not jump when it appears. */}
-      <div ref={widgetBox} className="min-h-[65px]" />
+      {widget(siteKey)}
       {problem && <p role="alert" className="font-semibold text-alert">{problem}</p>}
-      <button
-        type="submit"
-        disabled={state === "sending"}
-        className="min-h-[50px] cursor-pointer justify-self-start rounded bg-navy px-7 font-bold text-white disabled:cursor-wait disabled:opacity-60"
-      >
-        {state === "sending" ? text.sending : text.send}
-      </button>
+      <SendButton sending={state === "sending"} label={text.send} />
     </form>
   );
 }
