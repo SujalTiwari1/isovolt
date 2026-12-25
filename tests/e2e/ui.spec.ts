@@ -39,3 +39,20 @@ test("on a phone the part number stays in view while a table scrolls", async ({ 
   await box.evaluate((e) => e.scrollTo({ left: e.scrollWidth }));
   expect((await first.boundingBox())!.x).toBeCloseTo(before, 0);
 });
+
+test("loading JavaScript keeps the server's product cards instead of redrawing them", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/products", { waitUntil: "commit" });
+  const picture = await page.locator("main li img").first().elementHandle();
+
+  release();
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Insulators", exact: true }).click();
+  await expect(page).toHaveURL(/category=insulators/);
+  expect(await picture!.evaluate((image) => image.isConnected)).toBe(true);
+});

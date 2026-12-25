@@ -81,6 +81,9 @@ export const seedEnv = () => parseSeedEnv(process.env);
 /** The public address, used for canonical links, the sitemap and emails. */
 export const siteUrl = () => z.url().parse(process.env.NEXT_PUBLIC_SITE_URL);
 
+/** Vercel sends it with the daily job. Without it, the job is refused. */
+export const cronSecret = () => process.env.CRON_SECRET || "";
+
 /** Vercel sets this. Previews are not indexed. */
 export const isPreview = () => process.env.VERCEL_ENV === "preview";
 

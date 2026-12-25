@@ -61,3 +61,19 @@ test("the contact page fits a 360 px screen", async ({ page }) => {
   );
   expect(overflow).toBe(0);
 });
+
+test("the spam check appears when a visitor moves on before its script has loaded", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/products/conical-insulators", { waitUntil: "domcontentloaded" });
+  await page.getByRole("link", { name: "Request a quote: CO-1042" }).click();
+  await expect(page).toHaveURL(/\/contact\?/);
+  await expect(page.getByText(/^Conical insulators, CO-1042/)).toBeVisible();
+
+  release();
+  await expect(page.locator('[name="cf-turnstile-response"]')).toBeAttached({ timeout: 15_000 });
+});

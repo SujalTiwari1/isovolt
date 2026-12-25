@@ -54,6 +54,7 @@ export default async function HomePage() {
                 alt={picture.alt}
                 width={480}
                 height={480}
+                sizes="(min-width: 768px) 300px, 45vw"
                 priority
                 className={`h-auto min-w-0 ${heroSizes[index]}`}
               />

@@ -40,6 +40,9 @@ function SpamCheck({ siteKey, onReady }: { siteKey: string; onReady: (id: string
     <>
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        // Both are needed. A form that appears while the script is still loading,
+        // after moving between pages, is only told through onLoad.
+        onLoad={() => setScriptReady(true)}
         onReady={() => setScriptReady(true)}
       />
       {/* The height of the spam check, so that the button does not jump when it appears. */}

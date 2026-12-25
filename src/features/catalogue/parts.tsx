@@ -41,7 +41,13 @@ export function CategoryFilter(props: { categories: CategoryRef[]; active: strin
   );
 }
 
-export function ProductGrid(props: { products: CatalogueProduct[]; query: string; category: string }) {
+export function ProductGrid(props: {
+  products: CatalogueProduct[];
+  query: string;
+  category: string;
+  /** Where the grid is at the top of the page, its first pictures load at once. */
+  atTop?: boolean;
+}) {
   const results = searchProducts(props.products, props.query, props.category);
 
   if (results.length === 0) {
@@ -57,7 +63,7 @@ export function ProductGrid(props: { products: CatalogueProduct[]; query: string
 
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(max(150px,17%),1fr))] gap-5">
-      {results.map(({ product, match }) => (
+      {results.map(({ product, match }, index) => (
         <li key={product.slug} className="flex">
           <Link
             href={`/products/${product.slug}${match ? `#${match.key}` : ""}`}
@@ -70,6 +76,10 @@ export function ProductGrid(props: { products: CatalogueProduct[]; query: string
                   alt=""
                   width={240}
                   height={240}
+                  // Never shown larger than 166 px.
+                  sizes="180px"
+                  loading={props.atTop && index < 4 ? "eager" : "lazy"}
+                  fetchPriority={props.atTop && index < 2 ? "high" : "auto"}
                   className="max-h-[166px] w-auto max-w-full object-contain"
                 />
               )}

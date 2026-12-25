@@ -2,7 +2,7 @@
 
 // The /products page keeps the search and filter in the URL (CAT-6).
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { CategoryFilter, ProductGrid, SearchBox } from "./parts";
 import type { CatalogueProduct, CategoryRef } from "./types";
 
@@ -22,7 +22,7 @@ function View({ products, categories, query, category, onQuery, onCategory }: Vi
         <SearchBox value={query} onChange={onQuery} />
         <CategoryFilter categories={categories} active={category} onChange={onCategory} />
       </div>
-      <ProductGrid products={products} query={query} category={category} />
+      <ProductGrid products={products} query={query} category={category} atTop />
     </>
   );
 }
@@ -35,8 +35,18 @@ function address(query: string, category: string) {
   return search ? `?${search}` : window.location.pathname;
 }
 
-function FromUrl(props: Props) {
-  const params = useSearchParams();
+// Reads the address in its own Suspense boundary. Were the list inside it, React
+// would replace the server's cards, and their pictures, when JavaScript loads.
+function ReadAddress({ onChange }: { onChange: (search: string) => void }) {
+  const search = useSearchParams().toString();
+  useEffect(() => onChange(search), [search, onChange]);
+  return null;
+}
+
+export function ProductsCatalogue(props: Props) {
+  // Empty at first, which is the prerendered HTML: every card (CAT-8).
+  const [search, setSearch] = useState("");
+  const params = new URLSearchParams(search);
   const urlQuery = params.get("q") ?? "";
   const requested = params.get("category");
   const category = props.categories.some((c) => c.slug === requested) ? requested! : "all";
@@ -50,26 +60,21 @@ function FromUrl(props: Props) {
   }
 
   return (
-    <View
-      {...props}
-      query={query}
-      category={category}
-      // Typing replaces the history entry. Choosing a category adds one.
-      onQuery={(next) => {
-        setQuery(next);
-        window.history.replaceState(null, "", address(next, category));
-      }}
-      onCategory={(next) => window.history.pushState(null, "", address(query, next))}
-    />
-  );
-}
-
-export function ProductsCatalogue(props: Props) {
-  const ignore = () => {};
-  return (
-    // The fallback is the prerendered HTML: every card, without JavaScript (CAT-8).
-    <Suspense fallback={<View {...props} query="" category="all" onQuery={ignore} onCategory={ignore} />}>
-      <FromUrl {...props} />
-    </Suspense>
+    <>
+      <Suspense>
+        <ReadAddress onChange={setSearch} />
+      </Suspense>
+      <View
+        {...props}
+        query={query}
+        category={category}
+        // Typing replaces the history entry. Choosing a category adds one.
+        onQuery={(next) => {
+          setQuery(next);
+          window.history.replaceState(null, "", address(next, category));
+        }}
+        onCategory={(next) => window.history.pushState(null, "", address(query, next))}
+      />
+    </>
   );
 }
