@@ -3,6 +3,7 @@
 import "server-only";
 import type { PortableTextBlock } from "next-sanity";
 import type { CatalogueImage, CatalogueProduct, CategoryRef, Column, Size } from "@/features/catalogue/types";
+import { isDevelopment } from "@/lib/env";
 import { client } from "./lib/client";
 import { urlFor } from "./lib/image";
 
@@ -19,6 +20,9 @@ const toImages = (list: RawImage[] | null | undefined) =>
   (list ?? []).map((raw) => toImage(raw)).filter((item) => item !== null);
 
 function read<T>(query: string, tags: string[], params: Record<string, string | string[]> = {}) {
+  // Sanity's webhook cannot reach a local machine, so a saved reply would stay
+  // stale for ever. Development always reads fresh content.
+  if (isDevelopment()) return client.fetch<T>(query, params, { cache: "no-store" });
   // Without `force-cache`, Next.js 16 does not cache the request at all.
   return client.fetch<T>(query, params, { cache: "force-cache", next: { tags } });
 }
