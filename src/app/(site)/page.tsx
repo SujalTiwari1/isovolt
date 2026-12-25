@@ -47,8 +47,8 @@ export default async function HomePage() {
 
       {sample && sample.columns.length > 0 && (
         <section aria-labelledby="sample" className="bg-mist">
-          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-14 gap-y-8 px-6 py-[72px]">
-            <div className="min-w-0 flex-[1_1_300px]">
+          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-10 gap-y-8 px-6 py-[72px]">
+            <div className="min-w-0 flex-[1_1_260px]">
               <h2 id="sample" className={sectionHeading}>{copy.home.tableTitle}</h2>
               <p className="mt-4">{copy.home.tableIntro}</p>
               <p className="mt-4">
@@ -56,7 +56,7 @@ export default async function HomePage() {
                 <Link href={`/products/${sample.slug}`} className="underline">{sample.name}</Link>
               </p>
             </div>
-            <div className="min-w-0 flex-[1_1_560px]">
+            <div className="min-w-0 flex-[1_1_680px]">
               <SizeTable productSlug={sample.slug} columns={sample.columns} sizes={sample.sizes} actions={false} />
             </div>
           </div>

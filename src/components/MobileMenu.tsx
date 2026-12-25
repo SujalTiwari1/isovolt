@@ -18,7 +18,13 @@ export function MobileMenu() {
       </summary>
       <nav aria-label={copy.mainNavLabel} className="flex w-full basis-full flex-col text-base font-semibold">
         {mainLinks.map((link) => (
-          <Link key={link.href} href={link.href} onClick={close} className="flex min-h-11 items-center">
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={close}
+            aria-current={pathname === link.href ? "page" : undefined}
+            className="flex min-h-11 items-center aria-[current=page]:underline"
+          >
             {link.label}
           </Link>
         ))}

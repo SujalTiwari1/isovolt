@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { ComingSoon } from "@/components/ComingSoon";
+import { copy } from "@/lib/copy";
+
+// Not to be indexed while it has no content.
+export const metadata: Metadata = { title: copy.nav.about, robots: { index: false } };
+
+export default function AboutPage() {
+  return <ComingSoon title={copy.nav.about} />;
+}

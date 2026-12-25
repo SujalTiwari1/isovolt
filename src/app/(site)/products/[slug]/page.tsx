@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PortableText } from "next-sanity";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/SiteImage";
 import { SizeTable } from "@/features/catalogue/SizeTable";
@@ -33,7 +34,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
-    <div className="mx-auto max-w-[1240px] px-6 pt-12 pb-20">
+    <div className="mx-auto max-w-[1240px] px-6 pt-6 pb-20">
+      <Link href="/products" className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">
+        <span aria-hidden className="rtl:rotate-180">←</span>
+        {copy.product.all}
+      </Link>
       <div className="flex flex-wrap gap-10">
         {/* Photos are small, so they are never shown wider than 480 px. */}
         <div className="flex w-full max-w-[480px] min-w-0 flex-col gap-4">

@@ -1,6 +1,6 @@
 import { removeAdminAction } from "@/features/admin/actions";
 import { ChangePasswordForm, InviteForm } from "@/features/admin/forms";
-import { Confirm, confirmLabel, dangerButton, heading } from "@/features/admin/ui";
+import { card, Confirm, confirmLabel, dangerButton, heading } from "@/features/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { listAdmins } from "@/lib/auth/users";
 import { copy } from "@/lib/copy";
@@ -13,15 +13,17 @@ export default async function AccountPage() {
   const admins = admin.role === "owner" ? await listAdmins(getDb().db) : [];
 
   return (
-    <div className="max-w-md">
+    <div className="mx-auto max-w-xl">
       <h1 className={heading}>{text.account}</h1>
       <p className="mt-2 break-words">{admin.email}</p>
-      <h2 className="mt-8 mb-3 text-xl font-bold">{text.changePassword}</h2>
-      <ChangePasswordForm />
+      <section className={`mt-6 ${card}`}>
+        <h2 className="mb-4 text-xl font-bold">{text.changePassword}</h2>
+        <ChangePasswordForm />
+      </section>
 
       {admin.role === "owner" && (
-        <>
-          <h2 className="mt-10 mb-3 text-xl font-bold">{text.admins}</h2>
+        <section className={`mt-5 ${card}`}>
+          <h2 className="mb-4 text-xl font-bold">{text.admins}</h2>
           <InviteForm />
           <ul className="mt-6 divide-y divide-line">
             {admins
@@ -42,7 +44,7 @@ export default async function AccountPage() {
                 </li>
               ))}
           </ul>
-        </>
+        </section>
       )}
     </div>
   );

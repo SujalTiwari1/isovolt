@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKind, isStatus, listRecords, statuses } from "@/features/admin/records";
-import { formatDate, heading } from "@/features/admin/ui";
+import { card, formatDate, heading, StatusBadge } from "@/features/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { copy } from "@/lib/copy";
 
@@ -34,7 +34,7 @@ export default async function ListPage({ params, searchParams }: PageProps<"/adm
             href={href({ status: option })}
             prefetch={false}
             aria-current={option === status ? "page" : undefined}
-            className="flex min-h-11 items-center rounded border-[1.5px] border-navy px-4 font-semibold aria-[current=page]:bg-navy aria-[current=page]:text-white"
+            className="flex min-h-11 items-center rounded border-[1.5px] border-navy bg-white px-4 font-semibold aria-[current=page]:bg-navy aria-[current=page]:text-white"
           >
             {option ? text.statuses[option] : copy.catalogue.all}
           </Link>
@@ -42,17 +42,23 @@ export default async function ListPage({ params, searchParams }: PageProps<"/adm
       </nav>
 
       {records.length === 0 ? (
-        <p className="mt-6">{text.noRecords}</p>
+        <p className={`mt-6 ${card}`}>{text.noRecords}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-line border-y border-line">
+        <ul className="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
           {records.map((record) => (
             <li key={String(record._id)}>
-              <Link href={`/admin/${kind}/${record._id}`} prefetch={false} className="flex flex-wrap gap-x-6 gap-y-1 py-3 hover:bg-mist">
-                <strong className="min-w-0 flex-1 basis-48 break-words">{record.name}</strong>
-                <span className="min-w-0 flex-1 basis-48 break-words">{record.jobTitle ?? record.email}</span>
-                <span>{text.statuses[record.status]}</span>
-                <span className="text-muted">{formatDate(record.createdAt)}</span>
-                {record.emailStatus === "failed" && <span className="font-semibold text-alert">{text.emailFailed}</span>}
+              <Link
+                href={`/admin/${kind}/${record._id}`}
+                prefetch={false}
+                className="grid items-center gap-x-6 gap-y-1 px-5 py-4 hover:bg-yellow/10 md:grid-cols-[1.2fr_1.4fr_8rem_11rem]"
+              >
+                <strong className="min-w-0 break-words">{record.name}</strong>
+                <span className="min-w-0 break-words">{record.jobTitle ?? record.email}</span>
+                <span><StatusBadge status={record.status} /></span>
+                <span className="text-[15px] text-muted">{formatDate(record.createdAt)}</span>
+                {record.emailStatus === "failed" && (
+                  <span className="text-[15px] font-semibold text-alert md:col-span-4">{text.emailFailed}</span>
+                )}
               </Link>
             </li>
           ))}

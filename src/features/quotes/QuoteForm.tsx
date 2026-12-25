@@ -149,7 +149,7 @@ export function QuoteForm({ siteKey, choices = [], selected = [] }: Props) {
       <noscript>
         <p className="font-semibold">{text.noScript}</p>
       </noscript>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field name="name" label={text.name} autoComplete="name" required error={errors.name} />
         <Field name="company" label={text.company} autoComplete="organization" error={errors.company} />
         <Field name="email" label={text.email} type="email" autoComplete="email" required error={errors.email} />
@@ -231,7 +231,8 @@ export function QuoteForm({ siteKey, choices = [], selected = [] }: Props) {
         {errors.file && <p id="quote-file-error" className="mt-1 text-[15px] font-semibold text-alert">{errors.file}</p>}
       </div>
 
-      <div ref={widgetBox} />
+      {/* The height of the spam check, so that the button does not jump when it appears. */}
+      <div ref={widgetBox} className="min-h-[65px]" />
       {problem && <p role="alert" className="font-semibold text-alert">{problem}</p>}
       <button
         type="submit"

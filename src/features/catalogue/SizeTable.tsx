@@ -48,20 +48,27 @@ export function SizeTable({ productSlug, columns, sizes, actions = true }: Props
     );
   }
 
-  const cell = "border-b border-line px-4 py-3.5 text-start max-md:whitespace-nowrap";
+  // The sample on the home page is tighter, so that every column fits beside the text.
+  const pad = actions ? "px-4 py-3.5" : "px-3 py-3";
+  const cell = `border-b border-line ${pad} text-start max-md:whitespace-nowrap`;
+  const head = `${pad} text-start align-bottom`;
+  // The part number stays in view while a phone scrolls the other columns.
+  const pinned = "max-md:sticky max-md:start-0 max-md:z-10";
 
   return (
-    // Scrolls inside its own box on a phone (PROD-3). Focusable for keyboard users.
+    <>
+    <p className="mb-2 text-[15px] text-muted md:hidden">{copy.product.swipe}</p>
+    {/* Scrolls inside its own box on a phone (PROD-3). Focusable for keyboard users. */}
     <div role="region" aria-label={copy.product.sizes} tabIndex={0} className="relative overflow-x-auto">
-      <table className="w-full min-w-[520px] border-separate border-spacing-0 rounded-md bg-white text-base tabular-nums">
+      <table className={`w-full min-w-[520px] border-separate border-spacing-0 rounded-md bg-white tabular-nums ${actions ? "text-base" : "text-[15px]"}`}>
         <thead>
           <tr className="bg-navy text-white">
-            <th scope="col" className="px-4 py-3.5 text-start">{copy.product.partNumber}</th>
+            <th scope="col" className={`${head} ${pinned} bg-navy`}>{copy.product.partNumber}</th>
             {columns.map((column) => (
-              <th key={column.key} scope="col" className="px-4 py-3.5 text-start">{heading(column)}</th>
+              <th key={column.key} scope="col" className={head}>{heading(column)}</th>
             ))}
             {actions && (
-              <th scope="col" className="px-4 py-3.5">
+              <th scope="col" className={pad}>
                 <span className="sr-only">{copy.nav.quote}</span>
               </th>
             )}
@@ -69,8 +76,8 @@ export function SizeTable({ productSlug, columns, sizes, actions = true }: Props
         </thead>
         <tbody>
           {sizes.map((size) => (
-            <tr key={size.key} id={actions ? size.key : undefined} className="scroll-mt-4 target:bg-yellow/25">
-              <th scope="row" className={`${cell} font-bold whitespace-nowrap`}>
+            <tr key={size.key} id={actions ? size.key : undefined} className="group scroll-mt-4 target:bg-yellow/25">
+              <th scope="row" className={`${cell} ${pinned} bg-white font-bold whitespace-nowrap group-target:max-md:bg-[#fef0c3]`}>
                 {actions ? (
                   <a href={`#${size.key}`} className="inline-flex min-h-11 items-center">{size.partNumber}</a>
                 ) : (
@@ -92,5 +99,6 @@ export function SizeTable({ productSlug, columns, sizes, actions = true }: Props
         </tbody>
       </table>
     </div>
+    </>
   );
 }

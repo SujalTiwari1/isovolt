@@ -139,6 +139,7 @@ export const copy = {
     download: "Download",
     virusWarning: "Files are not checked for viruses. Open them with care.",
     fileDeleted: "File deleted on",
+    back: "Back to",
     delete: "Delete",
     deleteQuestion: "This removes the record and its file for good.",
   },
@@ -146,7 +147,10 @@ export const copy = {
     sizes: "Sizes",
     partNumber: "Part number",
     drawing: "Dimension drawing",
+    all: "All products",
+    swipe: "Swipe the table sideways to see every column.",
   },
+  comingSoon: "This page is being prepared.",
   error: {
     title: "Something went wrong",
     body: "The page could not be loaded.",
