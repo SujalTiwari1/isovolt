@@ -1,10 +1,18 @@
-import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ComingSoon";
+import { ContentPage } from "@/features/pages/ContentPage";
+import { privacySections } from "@/features/pages/privacy";
+import { editableMetadata } from "@/features/seo/metadata";
 import { copy } from "@/lib/copy";
+import { quoteEnv } from "@/lib/env";
 
-// Not to be indexed while it has no content.
-export const metadata: Metadata = { title: copy.nav.privacy, robots: { index: false } };
+export const generateMetadata = () =>
+  editableMetadata("privacy", { path: "/privacy", title: copy.nav.privacy, description: copy.privacy.pageDescription });
 
 export default function PrivacyPage() {
-  return <ComingSoon title={copy.nav.privacy} />;
+  const env = quoteEnv();
+  const sections = privacySections({
+    quote: env.RETENTION_QUOTE_DAYS,
+    drawing: env.RETENTION_DRAWING_DAYS,
+    application: env.RETENTION_APPLICATION_DAYS,
+  });
+  return <ContentPage slug="privacy" title={copy.nav.privacy} fallback={sections} />;
 }

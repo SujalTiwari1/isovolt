@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ComingSoon";
+import { ContentPage } from "@/features/pages/ContentPage";
+import { editableMetadata } from "@/features/seo/metadata";
 import { copy } from "@/lib/copy";
 
-// Not to be indexed while it has no content.
-export const metadata: Metadata = { title: copy.nav.about, robots: { index: false } };
+export const generateMetadata = () =>
+  editableMetadata("about", { path: "/about", title: copy.nav.about, description: copy.about.pageDescription });
 
 export default function AboutPage() {
-  return <ComingSoon title={copy.nav.about} />;
+  return <ContentPage slug="about" title={copy.nav.about} fallback={copy.about.sections} />;
 }

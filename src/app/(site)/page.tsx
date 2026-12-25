@@ -3,8 +3,21 @@ import { SiteImage } from "@/components/SiteImage";
 import { HomeCatalogue } from "@/features/catalogue/HomeCatalogue";
 import { SizeTable } from "@/features/catalogue/SizeTable";
 import { QuoteSection } from "@/features/quotes/QuoteSection";
+import { JsonLd } from "@/features/seo/JsonLd";
+import { pageMetadata } from "@/features/seo/metadata";
+import { organizationData } from "@/features/seo/structured-data";
 import { copy, quoteHref } from "@/lib/copy";
-import { getCatalogue, getHomeContent, getProduct } from "@/sanity/queries";
+import { siteUrl } from "@/lib/env";
+import { getCatalogue, getContactDetails, getHomeContent, getProduct } from "@/sanity/queries";
+
+export async function generateMetadata() {
+  const seo = (await getContactDetails())?.seo;
+  return pageMetadata({
+    path: "/",
+    title: seo?.title || copy.seo.homeTitle,
+    description: seo?.description || copy.home.intro,
+  });
+}
 
 /** The product shown as the sample table, as in the approved design. */
 const SAMPLE_PRODUCT = "hexagonal-insulators";
@@ -15,14 +28,18 @@ const heroSizes = ["w-[44%]", "-ms-[4%] w-[25%]", "-ms-[3%] w-[33%]"];
 const sectionHeading = "text-[clamp(28px,3vw,40px)] leading-tight font-extrabold";
 
 export default async function HomePage() {
-  const [{ products, categories }, home, sample] = await Promise.all([
+  const [{ products, categories }, home, sample, contact] = await Promise.all([
     getCatalogue(),
     getHomeContent(),
     getProduct(SAMPLE_PRODUCT),
+    getContactDetails(),
   ]);
 
   return (
     <>
+      <JsonLd
+        data={organizationData(siteUrl(), { ...contact, companyName: contact?.companyName || copy.contact.companyName })}
+      />
       <HomeCatalogue
         products={products}
         categories={categories}

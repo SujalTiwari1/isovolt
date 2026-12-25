@@ -78,6 +78,12 @@ export const adminEnv = () => parseAdminEnv(process.env);
 /** For scripts/seed-sanity.ts only. */
 export const seedEnv = () => parseSeedEnv(process.env);
 
+/** The public address, used for canonical links, the sitemap and emails. */
+export const siteUrl = () => z.url().parse(process.env.NEXT_PUBLIC_SITE_URL);
+
+/** Vercel sets this. Previews are not indexed. */
+export const isPreview = () => process.env.VERCEL_ENV === "preview";
+
 export const isDevelopment = () => process.env.NODE_ENV === "development";
 export const isNodeRuntime = () => process.env.NEXT_RUNTIME === "nodejs";
 export const logLevel = () => process.env.LOG_LEVEL || (isDevelopment() ? "debug" : "info");

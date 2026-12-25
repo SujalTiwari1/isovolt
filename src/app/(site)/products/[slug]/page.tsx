@@ -5,7 +5,11 @@ import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/SiteImage";
 import { SizeTable } from "@/features/catalogue/SizeTable";
 import { QuoteSection } from "@/features/quotes/QuoteSection";
+import { JsonLd } from "@/features/seo/JsonLd";
+import { pageMetadata } from "@/features/seo/metadata";
+import { productData } from "@/features/seo/structured-data";
 import { copy } from "@/lib/copy";
+import { siteUrl } from "@/lib/env";
 import { getProduct, getProductSlugs } from "@/sanity/queries";
 
 export async function generateStaticParams() {
@@ -15,10 +19,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = await getProduct((await params).slug);
   if (!product) return {};
-  return {
+  return pageMetadata({
+    path: `/products/${product.slug}`,
     title: product.seo?.title || product.name,
     description: product.seo?.description || [product.name, product.shortSpec].filter(Boolean).join(": "),
-  };
+    image: product.images[0]?.url,
+  });
 }
 
 const subheading = "text-2xl font-extrabold";
@@ -34,6 +40,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
+    <JsonLd data={productData(siteUrl(), product)} />
     <div className="mx-auto max-w-[1240px] px-6 pt-6 pb-20">
       <Link href="/products" className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">
         <span aria-hidden className="rtl:rotate-180">←</span>

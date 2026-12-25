@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
 import { QuoteSection } from "@/features/quotes/QuoteSection";
+import { editableMetadata } from "@/features/seo/metadata";
 import { copy } from "@/lib/copy";
 import { getSizesByKeys } from "@/sanity/queries";
 
-export const metadata: Metadata = {
-  title: copy.nav.contact,
-  description: copy.contact.pageDescription,
-};
+export const generateMetadata = () =>
+  editableMetadata("contact", { path: "/contact", title: copy.nav.contact, description: copy.contact.pageDescription });
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const { size } = await searchParams;

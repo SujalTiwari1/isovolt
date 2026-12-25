@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDay, isJobOpen } from "@/features/careers/jobs";
+import { editableMetadata } from "@/features/seo/metadata";
 import { copy } from "@/lib/copy";
 import { getJobs } from "@/sanity/queries";
 
-export const metadata: Metadata = { title: copy.nav.careers, description: copy.careers.pageDescription };
+export const generateMetadata = () =>
+  editableMetadata("careers", { path: "/careers", title: copy.nav.careers, description: copy.careers.pageDescription });
 
 export default async function CareersPage() {
   const jobs = (await getJobs()).filter((job) => isJobOpen(job));

@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
 import { ProductsCatalogue } from "@/features/catalogue/ProductsCatalogue";
+import { editableMetadata } from "@/features/seo/metadata";
 import { copy } from "@/lib/copy";
 import { getCatalogue } from "@/sanity/queries";
 
-export const metadata: Metadata = {
-  title: copy.nav.products,
-  description: copy.catalogue.pageDescription,
-};
+export const generateMetadata = () =>
+  editableMetadata("products", { path: "/products", title: copy.nav.products, description: copy.catalogue.pageDescription });
 
 export default async function ProductsPage() {
   const { products, categories } = await getCatalogue();

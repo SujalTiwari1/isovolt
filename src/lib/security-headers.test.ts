@@ -51,3 +51,12 @@ describe("securityHeaderRules", () => {
     }
   });
 });
+
+describe("preview deployments", () => {
+  it("are not indexed (SEO-4)", () => {
+    const robots = (preview: boolean) =>
+      securityHeaderRules(false, preview)[0].headers.find((header) => header.key === "X-Robots-Tag")?.value;
+    expect(robots(true)).toContain("noindex");
+    expect(robots(false)).toBeUndefined();
+  });
+});

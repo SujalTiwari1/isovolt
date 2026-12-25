@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { copy } from "@/lib/copy";
+import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -10,6 +11,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: { default: copy.siteName, template: `%s | ${copy.siteName}` },
   description: copy.siteDescription,
 };

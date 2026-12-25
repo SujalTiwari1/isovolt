@@ -48,18 +48,14 @@ function headers(directives: Directives, isDev: boolean, frames: "DENY" | "SAMEO
   return [{ key: "Content-Security-Policy", value: serialise(directives, isDev) }, ...common(frames)];
 }
 
-export function securityHeaderRules(isDev: boolean) {
+export function securityHeaderRules(isDev: boolean, preview = false) {
+  const publicHeaders = (rules: ReturnType<typeof headers>) => (preview ? [...rules, noIndex] : rules);
   return [
     {
       // Public pages. Inline scripts are allowed so that pages can stay static.
       source: "/((?!(?:studio|admin)(?:/|$)).*)",
-      headers: headers(
-        {
-          ...base,
-          "script-src": ["'self'", "'unsafe-inline'", TURNSTILE],
-          "frame-src": [TURNSTILE],
-        },
-        isDev,
+      headers: publicHeaders(
+        headers({ ...base, "script-src": ["'self'", "'unsafe-inline'", TURNSTILE], "frame-src": [TURNSTILE] }, isDev),
       ),
     },
     // The policy for /admin comes from proxy.ts.

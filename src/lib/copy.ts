@@ -123,10 +123,67 @@ export const copy = {
       server: "Something went wrong and your application was not saved. Please try again.",
     },
   },
+  seo: {
+    homeTitle: "Isovolt | Electrical insulators and busbar supports",
+  },
+  about: {
+    pageDescription: "What Isovolt makes: electrical insulators, busbar supports, terminals and current collectors.",
+    sections: [
+      { heading: "What we make", body: ["Isovolt makes electrical insulators and busbar supports for panel builders, contractors and engineers."] },
+      {
+        heading: "The range",
+        body: [
+          "Conical, cylindrical, drum, hexagonal, octagonal and epoxy insulators.",
+          "Finger type and L shape supports, crane insulators, and earthing strip and DC clips.",
+          "Transformer terminal caps, TPN terminals and current collectors.",
+        ],
+      },
+      { heading: "Custom parts", body: ["If you need something that is not listed, send us your drawing and we will check it."] },
+    ],
+  },
   privacy: {
     version: "2026-12-26",
+    pageDescription: "What Isovolt does with the details you send through this website, and how long it keeps them.",
+    sections: [
+      {
+        heading: "About this notice",
+        body: [
+          "This is a draft awaiting confirmation.",
+          "It explains what Shaheen Al-Barari Trading (Isovolt), Ad Dammam, Saudi Arabia, does with the details you send through this website.",
+        ],
+      },
+      {
+        heading: "What we collect",
+        body: [
+          "Quote requests: your name, company, email address, mobile number, message, the parts you choose and any file you attach.",
+          "Job applications: your name, email address, mobile number, cover note, CV and the time you gave your consent.",
+        ],
+      },
+      { heading: "Why we use it", body: ["Only to answer your quote request or to handle your job application."] },
+      {
+        heading: "How long we keep it",
+        body: [
+          "Quote requests are deleted after {quote} days. Drawings and photos attached to them are deleted after {drawing} days.",
+          "Job applications and CVs are deleted after {application} days.",
+        ],
+      },
+      {
+        heading: "Who handles it for us",
+        body: [
+          "Vercel hosts the website, MongoDB Atlas stores requests and applications, Resend delivers our email alerts, and Cloudflare Turnstile checks that a form is sent by a person.",
+          "To limit misuse, a scrambled form of your internet address is kept for up to one hour.",
+          "This website uses no advertising or analytics cookies.",
+        ],
+      },
+      {
+        heading: "Your choices",
+        body: ["To see, correct or delete what you sent, contact us using the details on the contact page."],
+      },
+    ],
   },
   contact: {
+    map: "Show on a map",
+    social: "Follow us",
     pageDescription: "Contact Isovolt and request a quote for insulators and busbar supports.",
     companyName: "Shaheen Al-Barari Trading",
     address: "9423 5 Jalawiyah, Unit No. 1\nAd Dammam 32246-4910\nKingdom of Saudi Arabia",
@@ -136,6 +193,7 @@ export const copy = {
   },
   admin: {
     title: "Admin",
+    loading: "Loading…",
     signIn: "Sign in",
     signOut: "Sign out",
     password: "Password",
@@ -199,7 +257,6 @@ export const copy = {
     all: "All products",
     swipe: "Swipe the table sideways to see every column.",
   },
-  comingSoon: "This page is being prepared.",
   error: {
     title: "Something went wrong",
     body: "The page could not be loaded.",

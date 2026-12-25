@@ -30,6 +30,8 @@ function read<T>(query: string, tags: string[], params: Record<string, string | 
 
 const published = `language == "en" && defined(slug.current)`;
 
+type Seo = { title?: string; description?: string };
+
 export async function getCatalogue() {
   const data = await read<{
     categories: CategoryRef[];
@@ -136,9 +138,18 @@ export async function getSizesByKeys(keys: string[]) {
 }
 
 export function getContactDetails() {
-  return read<{ companyName?: string; address?: string; phone?: string; whatsapp?: string; email?: string } | null>(
+  return read<{
+    companyName?: string;
+    address?: string;
+    phone?: string;
+    whatsapp?: string;
+    email?: string;
+    mapLink?: string;
+    socialLinks?: { label: string; url: string }[] | null;
+    seo?: Seo | null;
+  } | null>(
     `*[_type == "siteSettings" && _id == "siteSettings" && language == "en"][0] {
-      companyName, address, phone, whatsapp, email
+      companyName, address, phone, whatsapp, email, mapLink, socialLinks[]{ label, url }, seo
     }`,
     ["siteSettings"],
   );
@@ -192,4 +203,16 @@ export async function getPrivacyVersion() {
     { cache: "no-store" },
   );
   return version || copy.privacy.version;
+}
+
+export function getPage(slug: string) {
+  return read<{
+    title: string;
+    sections: { heading?: string; body?: PortableTextBlock[] }[] | null;
+    seo: Seo | null;
+  } | null>(
+    `*[_type == "page" && language == "en" && slug.current == $slug][0] { title, sections[]{ heading, body }, seo }`,
+    ["page"],
+    { slug },
+  );
 }

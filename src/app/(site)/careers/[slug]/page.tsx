@@ -4,6 +4,9 @@ import { PortableText, type PortableTextBlock } from "next-sanity";
 import { notFound } from "next/navigation";
 import { ApplicationForm } from "@/features/careers/ApplicationForm";
 import { formatDay, isJobOpen } from "@/features/careers/jobs";
+import { JsonLd } from "@/features/seo/JsonLd";
+import { pageMetadata } from "@/features/seo/metadata";
+import { jobPostingData } from "@/features/seo/structured-data";
 import { copy } from "@/lib/copy";
 import { quoteEnv } from "@/lib/env";
 import { getJob, getJobs } from "@/sanity/queries";
@@ -16,8 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/careers/[slug]">)
   const job = await getJob((await params).slug);
   if (!job) return {};
   return {
-    title: job.seo?.title || job.title,
-    description: job.seo?.description || `${job.title}, ${job.location}`,
+    ...pageMetadata({
+      path: `/careers/${job.slug}`,
+      title: job.seo?.title || job.title,
+      description: job.seo?.description || `${job.title}, ${job.location}`,
+    }),
     // A closed job keeps its page but leaves search results (JOB-6).
     robots: isJobOpen(job) ? undefined : { index: false },
   };
@@ -42,6 +48,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
 
   return (
     <div className="mx-auto max-w-[760px] px-6 pt-6 pb-24">
+      {open && <JsonLd data={jobPostingData(copy.contact.companyName, job)} />}
       <Link href="/careers" className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">
         <span aria-hidden className="rtl:rotate-180">←</span>
         {copy.careers.all}
