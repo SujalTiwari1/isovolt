@@ -38,6 +38,20 @@ export const siteSettings = defineType({
         defineField({ name: "intro", title: "Text under the heading", type: "text", rows: 3 }),
         defineField({ name: "supportHeading", title: "Technical support heading", type: "string" }),
         defineField({ name: "supportText", title: "Technical support text", type: "text", rows: 4 }),
+        defineField({
+          name: "heroImages",
+          title: "Banner pictures",
+          description: "Up to three product pictures with a clear background, shown left to right.",
+          type: "array",
+          of: [defineArrayMember({ type: "imageWithAlt" })],
+          validation: (rule) => rule.max(3),
+        }),
+        defineField({
+          name: "supportImage",
+          title: "Technical support picture",
+          type: "imageWithAlt",
+          validation: (rule) => rule.custom((value) => (value && !(value as { asset?: unknown }).asset ? "Upload the picture or remove it." : true)),
+        }),
       ],
     }),
     defineField({

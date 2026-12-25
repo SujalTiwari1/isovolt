@@ -11,16 +11,20 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
     "seed": "node --env-file=.env.local scripts/seed-sanity.ts",
-    "test:data": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/integration/seed-data"
+    "test:data": "node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/integration/seed-data",
+    "db:indexes": "node --conditions=react-server --env-file=.env.local scripts/create-indexes.ts",
+    "db:test:up": "docker compose -f docker-compose.test.yml up -d --wait"
   },
   "dependencies": {
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^7.1.0",
+    "mongodb": "^7.10.1",
     "next": "16.5.3",
     "next-sanity": "^13.6.1",
     "pino": "^10.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resend": "^6.51.2",
     "sanity": "^7.1.0",
     "server-only": "^0.0.1",
     "styled-components": "^6.7.0",

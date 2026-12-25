@@ -2,6 +2,7 @@ import Link from "next/link";
 import { copy, mainLinks, quoteHref } from "@/lib/copy";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { NavLink } from "./NavLink";
 
 export function SiteHeader() {
   return (
@@ -12,9 +13,13 @@ export function SiteHeader() {
         </Link>
         <nav aria-label={copy.mainNavLabel} className="hidden items-center gap-x-[26px] text-base font-semibold md:flex">
           {mainLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="flex min-h-11 items-center hover:text-alert">
+            <NavLink
+              key={link.href}
+              href={link.href}
+              className="flex min-h-11 items-center border-b-[3px] border-transparent pt-[3px] hover:text-alert aria-[current=page]:border-yellow"
+            >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
           <Link href={quoteHref} className="flex min-h-12 items-center rounded bg-navy px-5 text-white">
             {copy.nav.quote}

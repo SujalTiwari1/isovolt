@@ -85,3 +85,23 @@ export function buildDocuments(data: CatalogueData, assets: Record<string, strin
 
   return [...categories, ...products];
 }
+
+/** The home page pictures and text of the approved design. */
+export function buildSiteSettings(assets: { hero: string[]; support: string }) {
+  const heroAlts = ["Epoxy insulators", "Hexagonal insulator", "Conical insulators"];
+  const picture = (ref: string, alt: string) => ({
+    _type: "imageWithAlt",
+    asset: { _type: "reference", _ref: ref },
+    alt,
+  });
+
+  return {
+    _id: "siteSettings",
+    _type: "siteSettings",
+    language: "en",
+    home: {
+      heroImages: assets.hero.map((ref, index) => ({ _key: `hero-${index + 1}`, ...picture(ref, heroAlts[index]) })),
+      supportImage: picture(assets.support, "Technician wiring an electrical panel"),
+    },
+  };
+}

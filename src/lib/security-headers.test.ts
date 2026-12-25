@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { securityHeaderRules } from "./security-headers";
+import { adminPolicy, securityHeaderRules } from "./security-headers";
 
 const [publicRule, adminRule, studioRule] = securityHeaderRules(false);
 
@@ -16,13 +16,26 @@ function directive(rule: typeof publicRule, name: string) {
 }
 
 describe("securityHeaderRules", () => {
-  it("allows inline scripts on public pages, without eval", () => {
-    expect(directive(publicRule, "script-src")).toBe("script-src 'self' 'unsafe-inline'");
+  it("allows inline scripts and the spam check on public pages, without eval", () => {
+    expect(directive(publicRule, "script-src")).toBe(
+      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+    );
+    expect(directive(publicRule, "frame-src")).toBe("frame-src https://challenges.cloudflare.com");
   });
 
-  it("does not allow inline scripts under /admin", () => {
+  it("leaves the admin policy to proxy.ts, which adds a new nonce to each response", () => {
     expect(adminRule.source).toBe("/admin/:path*");
-    expect(directive(adminRule, "script-src")).toBe("script-src 'self'");
+    expect(header(adminRule, "Content-Security-Policy")).toBe("");
+    const policy = adminPolicy("abc", false);
+    expect(policy).toContain("script-src 'self' 'nonce-abc'");
+    expect(policy).not.toContain("script-src 'self' 'nonce-abc' 'unsafe-inline'");
+    expect(policy).toContain("frame-ancestors 'none'");
+  });
+
+  it("asks search engines not to index admin or Studio", () => {
+    expect(header(adminRule, "X-Robots-Tag")).toBe("noindex, nofollow");
+    expect(header(studioRule, "X-Robots-Tag")).toBe("noindex, nofollow");
+    expect(header(publicRule, "X-Robots-Tag")).toBe("");
   });
 
   it("gives Studio its own policy", () => {
@@ -34,7 +47,16 @@ describe("securityHeaderRules", () => {
     for (const rule of [publicRule, adminRule, studioRule]) {
       expect(header(rule, "Strict-Transport-Security")).toContain("max-age=");
       expect(header(rule, "Referrer-Policy")).toBe("strict-origin-when-cross-origin");
-      expect(header(rule, "Content-Security-Policy")).toContain("frame-ancestors ");
+      expect(header(rule, "X-Frame-Options")).toMatch(/DENY|SAMEORIGIN/);
     }
+  });
+});
+
+describe("preview deployments", () => {
+  it("are not indexed (SEO-4)", () => {
+    const robots = (preview: boolean) =>
+      securityHeaderRules(false, preview)[0].headers.find((header) => header.key === "X-Robots-Tag")?.value;
+    expect(robots(true)).toContain("noindex");
+    expect(robots(false)).toBeUndefined();
   });
 });

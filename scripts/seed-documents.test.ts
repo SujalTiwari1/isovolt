@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { assertDevelopmentDataset, buildDocuments, type CatalogueData } from "./seed-documents";
+import { assertDevelopmentDataset, buildDocuments, buildSiteSettings, type CatalogueData } from "./seed-documents";
 
 const data: CatalogueData = JSON.parse(readFileSync("data/products.json", "utf8"));
 const assets = Object.fromEntries(data.products.map((p) => [p.image, `image-${p.slug}`]));
@@ -52,5 +52,23 @@ describe("assertDevelopmentDataset", () => {
     expect(() => assertDevelopmentDataset("development")).not.toThrow();
     expect(() => assertDevelopmentDataset("production")).toThrow(/development/);
     expect(() => assertDevelopmentDataset("staging")).toThrow(/development/);
+  });
+});
+
+describe("buildSiteSettings", () => {
+  const settings = buildSiteSettings({ hero: ["image-a", "image-b", "image-c"], support: "image-d" });
+
+  it("is the one English settings document", () => {
+    expect(settings).toMatchObject({ _id: "siteSettings", _type: "siteSettings", language: "en" });
+  });
+
+  it("gives every home picture alt text", () => {
+    const images = [...settings.home.heroImages, settings.home.supportImage];
+    expect(images).toHaveLength(4);
+    expect(images.every((image) => image.alt && image.asset._ref)).toBe(true);
+  });
+
+  it("does not invent contact details", () => {
+    expect(JSON.stringify(settings)).not.toMatch(/phone|whatsapp|email/i);
   });
 });

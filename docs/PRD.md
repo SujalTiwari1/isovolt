@@ -113,12 +113,12 @@ The main menu is Products, Technical support (a section on the home page), Caree
 
 *As an administrator, I want one private place to handle everything that visitors send.*
 
-- **ADMIN-1** Sign-in is by a single-use email link that expires after 5 minutes. Only addresses in `ADMIN_EMAILS` can receive one. Any other address sees the same "check your email" message.
+- **ADMIN-1** Sign-in is by email and password. The main admin comes from `ADMIN_EMAIL` and `ADMIN_PASSWORD`, and only they can add or remove other admins, by creating a single-use link (valid 24 hours) that they send themselves. Admins can change their own password; changing `ADMIN_PASSWORD` resets the main one. A failed sign-in does not say which part was wrong.
 - **ADMIN-2** There are two lists, quote requests and applications, newest first, 25 per page, with a status filter (new, in progress, closed).
 - **ADMIN-3** The record view shows every field, its deletion date, the file name and a download button. The status can be changed.
 - **ADMIN-4** Files download as attachments and are never displayed inside the site.
 - **ADMIN-5** Deleting asks for confirmation, then removes the record and its file.
-- **ADMIN-6** Every admin page, action and download checks the session and the allowed address on the server.
+- **ADMIN-6** Every admin page, action and download checks the session and the account on the server.
 - **ADMIN-7** Admin pages are not indexed or cached.
 
 #### Edit the website
@@ -168,14 +168,14 @@ Not applicable. The site has no AI features.
 |---|---|---|
 | Application | Next.js 16 (App Router), React 19, TypeScript in strict mode, Tailwind CSS 4 | Pages, forms, admin |
 | Content | Sanity 7 with Studio at `/studio`, `next-sanity` 13 | Everything the public sees, including images |
-| Private data | MongoDB Atlas, `mongodb` driver 7 | Requests, applications, their files, admin sessions |
-| Sign-in | Better Auth 1 with the magic link plugin | Admin access |
-| Email | Resend | Alerts and sign-in links |
+| Private data | MongoDB Atlas, `mongodb` driver 7 | Requests, applications, their files, admin accounts and sessions |
+| Sign-in | Own module: email and password, Node's `scrypt` | Admin access |
+| Email | Resend | Quote and application alerts |
 | Spam check | Cloudflare Turnstile | Both public forms |
 | Hosting | Vercel, Node.js 24 | Hosting, previews, daily scheduled job |
 | Tests | Vitest, Playwright | See 4.7 |
 
-Use version 7 of the `mongodb` driver. Version 8 exists, but Better Auth 1.7 supports only versions 6 and 7.
+Use version 7 of the `mongodb` driver.
 
 **Reading content.** A server component asks Sanity for published content with cache tags. When an editor publishes, Sanity calls `/api/revalidate`, which checks the signature and refreshes the matching tags. Job pages also refresh every hour so that closing dates take effect.
 
@@ -207,7 +207,7 @@ Use version 7 of the `mongodb` driver. Version 8 exists, but Better Auth 1.7 sup
 | `files` | `originalName`, `contentType`, `size`, `sha256`, `data` (binary), `ownerCollection`, `ownerId`, `createdAt`, `expiresAt` | `ownerId`; TTL on `expiresAt` |
 | `rateLimits` | `key`, `count`, `expiresAt` | `key` unique; TTL on `expiresAt` |
 
-- Better Auth creates and manages its own collections.
+- Admin sign-in uses `adminUsers`, `adminSessions` and `passwordLinks`. Passwords and tokens are stored only as hashes.
 - `expiresAt` is a date with a TTL index of `expireAfterSeconds: 0`, so MongoDB deletes each document soon after that time.
 - Retention comes from environment variables: applications and CVs 180 days, drawings 90 days, quote requests 365 days.
 - When a file has expired but its request has not, admin shows "File deleted on (date)".
@@ -221,7 +221,7 @@ Use version 7 of the `mongodb` driver. Version 8 exists, but Better Auth 1.7 sup
 | `/api/quote-requests` | POST, multipart | Store a quote request |
 | `/api/applications` | POST, multipart | Store an application |
 | `/api/revalidate` | POST | Sanity webhook, signature required |
-| `/api/auth/[...all]` | GET, POST | Better Auth |
+| `/admin` server actions | POST | Sign-in, account and record changes |
 | `/api/admin/files/[id]` | GET | Download a file, session required |
 | `/api/cron/keep-alive` | GET | Daily database check, `CRON_SECRET` required |
 
@@ -231,7 +231,7 @@ Public form routes answer with `201 {ok: true}` or `{ok: false, code, fieldError
 
 - **SEC-1** Validate everything on the server with Zod, even when the browser has already checked it.
 - **SEC-2** Decide a file's type from its content, not its name or the type sent by the browser. Clean file names before using them in a download header.
-- **SEC-3** Limit each IP address to 5 submissions per form per hour, storing only a keyed hash of the address. Limit sign-in links to 5 per address per hour.
+- **SEC-3** Limit each IP address to 5 submissions per form per hour, storing only a keyed hash of the address. Limit failed sign-ins to 5 per address per hour.
 - **SEC-4** Send files with `Content-Disposition: attachment`, `X-Content-Type-Options: nosniff` and `Cache-Control: private, no-store`.
 - **SEC-5** Set a content security policy, HSTS, `Referrer-Policy` and frame protection. Studio needs its own, looser policy on `/studio` only.
 - **SEC-6** Never log form contents, file contents, email addresses, tokens or connection strings.
@@ -270,8 +270,7 @@ Do not build Arabic now. Follow these rules so that it can be added later withou
 | `SANITY_WRITE_TOKEN` | Seed script only, never set on Vercel |
 | `SANITY_WEBHOOK_SECRET` | Checks `/api/revalidate` calls |
 | `MONGODB_URI`, `MONGODB_DB` | Database |
-| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Admin sessions |
-| `ADMIN_EMAILS` | Addresses that may sign in, separated by commas |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Main admin's sign-in |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Sending email |
 | `QUOTE_ALERT_TO`, `CAREERS_ALERT_TO` | Who receives alerts |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Spam check |
@@ -332,7 +331,7 @@ Development goes ahead on these. Each can be changed at the cost shown.
 | A1 | **CVs and drawings are stored in MongoDB, not Sanity.** This is a recommendation that has not been confirmed yet. Sanity files can be opened by [anyone who has the URL, even in a private dataset](https://www.sanity.io/docs/content-lake/keeping-your-data-safe) | Only the file module changes, but do not move them to Sanity |
 | A2 | English only for this release | Follow 4.6, then add `/ar` |
 | A3 | Hosting is on Vercel | Upload limit, scheduled job and previews need replacing |
-| A4 | Resend, Turnstile and Better Auth | Each sits behind one module |
+| A4 | Resend, Turnstile and our own sign-in module | Each sits behind one module |
 | A5 | Retention is 180, 90 and 365 days | Change the environment variables |
 | A6 | Admin is part of the first release, because it is the only way to open private files | None recommended |
 

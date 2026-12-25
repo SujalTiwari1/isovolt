@@ -1,5 +1,7 @@
 // Security headers (SEC-5), used by next.config.ts.
 
+const TURNSTILE = "https://challenges.cloudflare.com";
+
 type Directives = Record<string, string[]>;
 
 const base: Directives = {
@@ -14,7 +16,7 @@ const base: Directives = {
   "frame-ancestors": ["'none'"],
 };
 
-function headers(directives: Directives, isDev: boolean) {
+function serialise(directives: Directives, isDev: boolean) {
   // The development server needs eval and a websocket, and runs on plain HTTP.
   const all: Directives = isDev
     ? {
@@ -24,34 +26,43 @@ function headers(directives: Directives, isDev: boolean) {
       }
     : { ...directives, "upgrade-insecure-requests": [] };
 
-  const policy = Object.entries(all)
+  return Object.entries(all)
     .map(([name, values]) => [name, ...values].join(" "))
     .join("; ");
+}
 
-  return [
-    { key: "Content-Security-Policy", value: policy },
+/** Used by proxy.ts, with a new nonce for each response. */
+export const adminPolicy = (nonce: string, isDev: boolean) =>
+  serialise({ ...base, "script-src": ["'self'", `'nonce-${nonce}'`] }, isDev);
+
+const common = (frames: "DENY" | "SAMEORIGIN") => [
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     { key: "X-Content-Type-Options", value: "nosniff" },
-    { key: "X-Frame-Options", value: directives["frame-ancestors"][0] === "'none'" ? "DENY" : "SAMEORIGIN" },
-  ];
+    { key: "X-Frame-Options", value: frames },
+];
+
+const noIndex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+
+function headers(directives: Directives, isDev: boolean, frames: "DENY" | "SAMEORIGIN" = "DENY") {
+  return [{ key: "Content-Security-Policy", value: serialise(directives, isDev) }, ...common(frames)];
 }
 
-export function securityHeaderRules(isDev: boolean) {
+export function securityHeaderRules(isDev: boolean, preview = false) {
+  const publicHeaders = (rules: ReturnType<typeof headers>) => (preview ? [...rules, noIndex] : rules);
   return [
     {
       // Public pages. Inline scripts are allowed so that pages can stay static.
       source: "/((?!(?:studio|admin)(?:/|$)).*)",
-      headers: headers({ ...base, "script-src": ["'self'", "'unsafe-inline'"] }, isDev),
+      headers: publicHeaders(
+        headers({ ...base, "script-src": ["'self'", "'unsafe-inline'", TURNSTILE], "frame-src": [TURNSTILE] }, isDev),
+      ),
     },
-    {
-      // No inline scripts. Milestone 5 will need a per-request nonce from proxy.ts.
-      source: "/admin/:path*",
-      headers: headers({ ...base, "script-src": ["'self'"] }, isDev),
-    },
+    // The policy for /admin comes from proxy.ts.
+    { source: "/admin/:path*", headers: [...common("DENY"), noIndex] },
     {
       source: "/studio/:path*",
-      headers: headers(
+      headers: [...headers(
         {
           ...base,
           "script-src": ["'self'", "'unsafe-inline'", "https://core.sanity-cdn.com"],
@@ -70,7 +81,8 @@ export function securityHeaderRules(isDev: boolean) {
           "frame-ancestors": ["'self'"],
         },
         isDev,
-      ),
+        "SAMEORIGIN",
+      ), noIndex],
     },
   ];
 }
